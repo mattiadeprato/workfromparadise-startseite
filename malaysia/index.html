@@ -27,9 +27,6 @@ var wfpSeite = document.documentElement.getAttribute("data-seite");
 try { var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], schonGesehen = false;
 try { schonGesehen = sessionStorage.getItem("wfp-lader") === "1"; } catch (e) {}
 if ((!nav || nav.type === "navigate") && !schonGesehen && localStorage.getItem("wfp-ruhig") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-document.documentElement.classList.add("lader-an");
-try { sessionStorage.setItem("wfp-lader", "1"); } catch (e) {}
-setTimeout(function(){ document.documentElement.classList.remove("lader-an"); }, 1400);
 } } catch (e) {}
 try { if (localStorage.getItem("wfp-ruhig") === "1") document.documentElement.classList.add("ruhig-wahl"); } catch (e) {}
 if (wfpSeite) {
@@ -166,7 +163,7 @@ unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+
 --feder:var(--ease-out); --t-feder:520ms;
 --feder-wurf:var(--ease-out); --t-feder-wurf:410ms;
 --fahrt-strecke:130svh;
---tag-strecke:128svh;
+--tag-strecke:255svh;
 }
 @supports (transition-timing-function:linear(0, 1)){
 :root{--feder:linear(0, .142 7%, .380 14%, .588 21%, .740 29%, .841 36%, .905 43%, .944 50%, .968 57%, .982 64%, .990 71%, .994 79%, .997 86%, .998 93%, 1);
@@ -622,7 +619,6 @@ html.zoom .desktop:not(.fahrt),html.zoom .desktop:not(.fahrt) .desk-halt{will-ch
 @media (hover:hover) and (pointer:fine){.fk-weg:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--tinte),0 14px 26px -16px rgba(29,58,49,.7)}}
 .fk-weg:focus-visible{outline:3px solid var(--koralle);outline-offset:3px}
 .fk-weg[hidden]{display:none}
-.fk-sozial{padding:0 8px}
 .wa-schwebe{position:fixed;z-index:95;right:clamp(14px,2vw,28px);bottom:calc(18px + env(safe-area-inset-bottom));display:grid;justify-items:end;gap:10px;transition:translate 160ms var(--ease-schub)}
 @media (max-width:1100px){.fuss{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
 .wa-knopf{display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:#1FA855;color:#fff;cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.75),0 14px 30px -10px rgba(16,80,45,.6);transition:transform .2s var(--ease-out)}
@@ -1608,7 +1604,7 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
 .arbeitgeber-blatt .hero-knoepfe{margin:22px 0 16px}</style>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href]"},{"not":{"selector_matches":"a[href^='#'], a[href^='mailto:'], a[href^='http'], a[href='./'], a[href='../'], a[href='/'], a[target], a[download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"selector_matches":"a[href='./'], a[href='../'], a[href='/']"},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://workfromparadise.de/#organisation","name":"Work From Paradise","url":"https://workfromparadise.de/","email":"info@workfromparadise.de","parentOrganization":{"@type":"Organization","name":"MTG LLC","address":{"@type":"PostalAddress","addressRegion":"New Mexico","addressCountry":"US"}},"areaServed":[{"@type":"Country","name":"Thailand"},{"@type":"Country","name":"Vietnam"},{"@type":"Country","name":"Indonesien"},{"@type":"Country","name":"Malaysia"},{"@type":"Country","name":"Philippinen"},{"@type":"Country","name":"Singapur"},{"@type":"Country","name":"Australien"}],"knowsLanguage":["de","en"],"sameAs":["https://www.youtube.com/@workfromparadise_de","https://www.instagram.com/workfromparadise.de/","https://www.trustpilot.com/review/workfromparadise.de"]},{"@type":"WebSite","@id":"https://workfromparadise.de/#website","url":"https://workfromparadise.de/","name":"Work From Paradise","inLanguage":"de-DE","publisher":{"@id":"https://workfromparadise.de/#organisation"}},{"@type":"WebPage","@id":"https://workfromparadise.de/malaysia/#webseite","url":"https://workfromparadise.de/malaysia/","name":"Auswandern nach Malaysia: Visum, Kosten, Leben in KL","description":"Malaysia für länger: 3 Monate ohne Visum, mit dem DE Rantau Nomad Pass bis 48 Monate. Wege, Kosten in Kuala Lumpur und amtliche Quellen.","inLanguage":"de-DE","isPartOf":{"@id":"https://workfromparadise.de/#website"},"about":{"@id":"https://workfromparadise.de/#organisation"},"dateModified":"2026-12-07","breadcrumb":{"@id":"https://workfromparadise.de/malaysia/#brotkrumen"}},{"@type":"BreadcrumbList","@id":"https://workfromparadise.de/malaysia/#brotkrumen","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://workfromparadise.de/"},{"@type":"ListItem","position":2,"name":"Malaysia","item":"https://workfromparadise.de/malaysia/"}]},{"@type":"FAQPage","@id":"https://workfromparadise.de/malaysia/#fragen","url":"https://workfromparadise.de/malaysia/","inLanguage":"de-DE","isPartOf":{"@id":"https://workfromparadise.de/#website"},"mainEntity":[{"@type":"Question","name":"Malaysia auswandern als Deutscher: Wie lange darf ich bleiben?","acceptedAnswer":{"@type":"Answer","text":"Ohne Visum bis zu drei Monate, laut Auswärtigem Amt ohne Berufstätigkeit. Die malaysische Botschaft nennt 90 Tage, plan deshalb mit 90 Tagen. Für länger brauchst du einen Pass der malaysischen Behörden: den DE Rantau Nomad Pass für Remote-Arbeit, einen Employment Pass über einen Arbeitgeber oder das Programm MM2H. Welcher davon infrage kommt, hängt an Beruf, Einkommen und Vermögen."}},{"@type":"Question","name":"Welche Voraussetzungen gibt es für das Auswandern nach Malaysia?","acceptedAnswer":{"@type":"Answer","text":"Für die Einreise brauchst du einen Reisepass mit sechs Monaten Restgültigkeit und die digitale Einreisekarte MDAC. Für den Nomaden-Pass muss dein Reisepass beim Antrag noch mehr als 14 Monate gelten. Der Nomaden-Pass verlangt Arbeit für Arbeitgeber oder Kunden außerhalb Malaysias und mindestens 36.000 US-Dollar Jahreseinkommen in Tech-Berufen, in anderen zugelassenen Berufen 60.000 US-Dollar. Für eine Stelle vor Ort brauchst du eine Arbeits- und Aufenthaltserlaubnis, die vor der Einreise beantragt wird."}},{"@type":"Question","name":"Malaysia auswandern: Welches Visum brauche ich?","acceptedAnswer":{"@type":"Answer","text":"Für bis zu 90 Tage ohne Arbeit brauchst du keines. Wer remote arbeitet, beantragt den DE Rantau Nomad Pass bei MDEC: zuerst 3 bis 12 Monate, mit Verlängerungen höchstens 48 Monate. Seit dem 1. Dezember 2026 gelten neue Regeln, und laut MDEC sind neue Anträge seitdem wieder möglich. Über den Antrag entscheidet die Behörde."}},{"@type":"Question","name":"Welche Erfahrungen habt ihr mit dem Auswandern nach Malaysia?","acceptedAnswer":{"@type":"Answer","text":"Wir leben selbst als digitale Nomaden in Südostasien und kennen den Alltag dort. Was dich am Alltag dort interessiert, von der Wohnungssuche bis zum Viertel, kannst du uns im Erstgespräch fragen."}},{"@type":"Question","name":"Ist das Leben in Malaysia teuer?","acceptedAnswer":{"@type":"Answer","text":"Die Preisdatenbank Numbeo nennt für eine Person in Kuala Lumpur rund 520 € im Monat ohne Miete und rund 620 € für eine Ein-Zimmer-Wohnung im Zentrum (Stand 25.11.2026). Das sind Mittelwerte aus Nutzerangaben. Was dein Monat kostet, hängt vor allem an Wohnung und Viertel."}},{"@type":"Question","name":"Wie ist das Leben in Malaysia?","acceptedAnswer":{"@type":"Answer","text":"Das Auswärtige Amt beschreibt die ärztliche Versorgung in den Großstädten als allgemein befriedigend und Gewalt gegen Ausländer als nicht verbreitet. Die Gesetze sind streng, vor allem bei Drogen. Wie der Alltag in Kuala Lumpur aussieht, kannst du uns im Erstgespräch fragen."}}]}]}</script>
-<script src="../assets/wfp.900907fb01.js" defer></script>
+<script src="../assets/wfp.f2d3cb0b4e.js" defer></script>
 </head>
 <body>
 <a class="weiter" href="#inhalt">Zum Inhalt springen</a>
@@ -1733,7 +1729,7 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
   <p><a class="knopf" href="mailto:info@workfromparadise.de?subject=Erstgespr%C3%A4ch%20Work%20From%20Paradise">E-Mail schreiben</a></p>
 </section></noscript>
 </main>
-<footer class="fuss" data-hg="hg-abend-weich" data-hg-zone="100 62">
+<footer class="fuss" data-hg="hg-abend-weich" data-hg-zone="40 5">
   <div class="wrap">
     <div class="fuss-oben">
       <div class="fuss-marke">
@@ -1748,8 +1744,8 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
         <a class="fk-weg" id="fk-tel" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Anrufen</span></a>
         <button class="fk-weg" type="button" data-fenster="f-kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Nachricht schreiben</span></button>
         <a class="fk-weg" id="fk-termin" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg><span>Termin buchen</span></a>
-        <a class="fk-weg fk-sozial" id="fk-insta" href="#" target="_blank" rel="noopener" hidden aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
-        <a class="fk-weg fk-sozial" id="fk-tiktok" href="#" target="_blank" rel="noopener" hidden aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg></a>
+        <a class="fk-weg fk-sozial" id="fk-insta" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram</span></a>
+        <a class="fk-weg fk-sozial" id="fk-tiktok" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg><span>TikTok</span></a>
       </div>
     </section>
     <div class="wa-schwebe" id="wa-schwebe">
