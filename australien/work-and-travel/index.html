@@ -24,7 +24,13 @@
 <meta name="theme-color" content="#FBF3E6">
 <script>document.documentElement.classList.add("js", "erstmals");
 var wfpSeite = document.documentElement.getAttribute("data-seite");
-try { var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; if (!wfpSeite && (!nav || nav.type === "navigate") && localStorage.getItem("wfp-ruhig") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("lader-an"); } catch (e) {}
+try { var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], schonGesehen = false;
+try { schonGesehen = sessionStorage.getItem("wfp-lader") === "1"; } catch (e) {}
+if ((!nav || nav.type === "navigate") && !schonGesehen && localStorage.getItem("wfp-ruhig") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+document.documentElement.classList.add("lader-an");
+try { sessionStorage.setItem("wfp-lader", "1"); } catch (e) {}
+setTimeout(function(){ document.documentElement.classList.remove("lader-an"); }, 2600);
+} } catch (e) {}
 try { if (localStorage.getItem("wfp-ruhig") === "1") document.documentElement.classList.add("ruhig-wahl"); } catch (e) {}
 if (wfpSeite) {
 addEventListener("pageswap", function(e){ if (e.viewTransition) document.documentElement.classList.add("vt-seite"); });
@@ -229,20 +235,27 @@ h3{margin:0;font-family:var(--schrift);text-wrap:balance;overflow-wrap:break-wor
 .glas .textlink,.glas-still .textlink,.schleier .textlink,.planer .textlink,dialog .textlink{color:var(--tinte);text-decoration-color:var(--koralle);text-decoration-thickness:2px}
 @media (hover:hover) and (pointer:fine){.glas .textlink:hover,.glas-still .textlink:hover,.schleier .textlink:hover,.planer .textlink:hover,dialog .textlink:hover{color:var(--tinte);text-decoration-thickness:3px}}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-.glas{background:var(--glas-glanz), linear-gradient(var(--glas-hauch),var(--glas-hauch)), var(--glas-ton);-webkit-backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt));backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt))}
+.glas{background:var(--glas-glanz), linear-gradient(var(--glas-hauch),var(--glas-hauch)), var(--glas-ton);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt))}
+@media (max-width:899px), (pointer:coarse){.glas{-webkit-backdrop-filter:blur(10px) saturate(140%)}}
 }
 .marke-bild{display:block;flex:none;width:36px;height:36px;background:var(--marke-bild) center/contain no-repeat}
-.lader{display:none}
-html.js.lader-an .lader{display:grid;position:fixed;inset:0;z-index:300;place-items:center;pointer-events:none}
-.lader-grund{position:absolute;inset:0;background:var(--papier)}
-.lader-innen{position:relative;display:grid;justify-items:center;gap:16px}
-.lader .marke-bild{width:88px;height:88px}
-.lader-name{font-style:italic;font-weight:800;font-size:clamp(1.6rem, 1rem + 3vw, 2.4rem);line-height:1.1;letter-spacing:-.01em;color:var(--tinte)}
-html.ruhig-wahl .lader,html.js.lader-an.ruhig-wahl .lader{display:none}
+html.lader-an::before,html.lader-an::after,html.lader-an body::before,html.lader-an body::after{position:fixed;z-index:301;pointer-events:none}
+html.lader-an::before{content:"";z-index:300;inset:0;background:var(--papier);pointer-events:auto;animation:lader-weg 260ms ease-out 1240ms both}
+html.lader-an::after{content:"";z-index:302;left:calc(50% - 44px);top:calc(50% - 116px);width:88px;height:88px;background:var(--marke-bild) center/contain no-repeat;animation:lader-auf 560ms cubic-bezier(.16,1,.3,1) both, lader-flug 360ms cubic-bezier(.77,0,.175,1) 1100ms forwards}
+html.lader-an body::before{content:"Work From Paradise";left:var(--rand);right:var(--rand);top:calc(50% - 10px);text-align:center;font:italic 800 clamp(1.6rem, 1rem + 3vw, 2.4rem)/1.1 var(--schrift);letter-spacing:-.01em;color:var(--tinte);animation:lader-auf 640ms cubic-bezier(.16,1,.3,1) 160ms both, lader-aus 160ms ease-out 1100ms forwards}
+html.lader-an body::after{content:"Allein losfliegen. Zusammen ankommen.";left:var(--rand);right:var(--rand);top:calc(50% + 2px + clamp(1.6rem, 1rem + 3vw, 2.4rem) * 1.1);text-align:center;font:italic 500 clamp(.95rem, .88rem + .4vw, 1.15rem)/1.35 var(--schrift);color:var(--leise);animation:lader-auf 640ms cubic-bezier(.16,1,.3,1) 520ms both, lader-aus 160ms ease-out 1100ms forwards}
+html.lader-an .kopf .marke .marke-bild{opacity:0}
+@keyframes lader-auf{from{opacity:0;transform:translateY(16px)}}
+@keyframes lader-aus{to{opacity:0}}
+@keyframes lader-weg{to{opacity:0;visibility:hidden}}
+@keyframes lader-flug{to{left:max(var(--rand), calc((100% - 1180px) / 2));top:14px;width:36px;height:36px}}
+@keyframes lader-flug-klein{to{left:max(var(--rand), calc((100% - 1180px) / 2));top:16px;width:32px;height:32px}}
+@media (max-width:600px){html.lader-an::after{animation-name:lader-auf, lader-flug-klein}}
+html.ruhig-wahl.lader-an::before,html.ruhig-wahl.lader-an::after,html.ruhig-wahl.lader-an body::before,html.ruhig-wahl.lader-an body::after{display:none}
 .kopf{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--kopf)}
 .kopf::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--glas-glanz), var(--glas-ton-voll);-webkit-mask-image:linear-gradient(to bottom, #FFF calc(100% - 12px), transparent);mask-image:linear-gradient(to bottom, #FFF calc(100% - 12px), transparent)}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-.kopf::before{--glas-blur:12px;--glas-satt:140%;background:var(--glas-glanz), var(--glas-ton);-webkit-backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt));backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt))}
+.kopf::before{--glas-blur:12px;--glas-satt:140%;background:var(--glas-glanz), var(--glas-ton);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt))}
 }
 .kopf .wrap{height:100%;display:flex;align-items:center;gap:20px}
 .marke{display:flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap;text-decoration:none;font:italic 800 1.25rem/1 var(--schrift);letter-spacing:-.01em;color:var(--tinte)}
@@ -260,7 +273,8 @@ html.ruhig-wahl .lader,html.js.lader-an.ruhig-wahl .lader{display:none}
 .kopf .knopf{display:none}
 .nav{position:fixed;top:var(--kopf);left:0;right:0;max-height:calc(100svh - var(--kopf));overflow-y:auto;overscroll-behavior:contain;flex-direction:column;gap:2px;padding:12px var(--rand) 20px;background:var(--glas-glanz), var(--glas-ton-voll);border-radius:0 0 var(--r-glas) var(--r-glas);box-shadow:var(--glas-licht), var(--glas-linse), var(--glas-kontur), var(--glas-schatten-hoch);transform-origin:calc(100% - var(--rand) - 22px) 0;transform:translateY(-6px) scale(.97);opacity:0;visibility:hidden;transition:transform 180ms ease-out, opacity 180ms ease-out, visibility 0s 180ms}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-.nav{background:var(--glas-glanz), var(--glas-ton-dicht);-webkit-backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt));backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt))}
+.nav{background:var(--glas-glanz), var(--glas-ton-dicht);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt))}
+@media (max-width:899px), (pointer:coarse){.nav{-webkit-backdrop-filter:blur(10px) saturate(140%)}}
 }
 .nav.offen{transform:none;opacity:1;visibility:visible;transition:transform var(--t-klein) var(--feder), opacity var(--t-klein) var(--feder)}
 .nav a{font-size:1.1rem;color:var(--tinte)}
@@ -274,7 +288,8 @@ html.nav-eng .menu-knopf{display:grid;margin-left:0}
 html.nav-eng .kopf .wrap > .knopf{margin-left:auto}
 html.nav-eng .nav{position:fixed;top:var(--kopf);left:0;right:0;max-height:calc(100svh - var(--kopf));overflow-y:auto;overscroll-behavior:contain;flex-direction:column;gap:2px;padding:12px var(--rand) 20px;background:var(--glas-glanz), var(--glas-ton-voll);border-radius:0 0 var(--r-glas) var(--r-glas);box-shadow:var(--glas-licht), var(--glas-linse), var(--glas-kontur), var(--glas-schatten-hoch);transform-origin:calc(100% - var(--rand) - 22px) 0;transform:translateY(-6px) scale(.97);opacity:0;visibility:hidden;transition:transform 180ms ease-out, opacity 180ms ease-out, visibility 0s 180ms}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-html.nav-eng .nav{background:var(--glas-glanz), var(--glas-ton-dicht);-webkit-backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt));backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt))}
+html.nav-eng .nav{background:var(--glas-glanz), var(--glas-ton-dicht);-webkit-backdrop-filter:blur(18px) saturate(165%);backdrop-filter:blur(var(--glas-blur)) saturate(var(--glas-satt))}
+@media (max-width:899px), (pointer:coarse){html.nav-eng .nav{-webkit-backdrop-filter:blur(10px) saturate(140%)}}
 }
 html.nav-eng .nav.offen{transform:none;opacity:1;visibility:visible;transition:transform var(--t-klein) var(--feder), opacity var(--t-klein) var(--feder)}
 html.nav-eng .nav .knopf{display:none}
@@ -327,8 +342,9 @@ html.intro.film-laeuft .held-film{opacity:1}
 html.intro.intro-aus .held-zu,html.intro.intro-aus .held-film{opacity:0;transition:opacity 520ms var(--ease-out)}
 html.intro.intro-schnell .held-zu,html.intro.intro-schnell .held-film{transition-duration:180ms}
 html.intro:not(.intro-aus) .schirm-licht,html.intro:not(.intro-aus) .desk-halt > *{opacity:0}
-html.intro.intro-aus:not(.intro-schnell) .schirm-licht,html.intro.intro-aus:not(.intro-schnell) .desk-halt > *{animation:schirm-auf 950ms var(--ease-out) 240ms both;transform-origin:50% 100%}
+html.intro.intro-aus:not(.intro-schnell) .schirm-licht,html.intro.intro-aus:not(.intro-schnell) .desk-halt > *{animation:schirm-auf 2000ms cubic-bezier(.16,1,.3,1) 240ms both;transform-origin:50% 100%}
 @keyframes schirm-auf{0%{opacity:0;transform:perspective(1100px) rotateX(-70deg)}40%{opacity:1}100%{opacity:1;transform:none}}
+.schirm-licht.klappt-auf{animation:schirm-auf 2000ms cubic-bezier(.16,1,.3,1) both;transform-origin:50% 100%}
 .held-schleier{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, rgba(251,243,230,.56) 0, rgba(251,243,230,.5) calc(var(--spalte-ende) - 90px), rgba(251,243,230,0) calc(var(--spalte-ende) + 40px))}
 .ki-marke{position:absolute;z-index:2;right:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.6875rem;font-weight:500;line-height:1.2;letter-spacing:.03em;color:var(--leise);background:var(--papier);padding:6px 3px;pointer-events:none}
 .held-text{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:calc(var(--kopf) + clamp(24px,5vh,56px)) 0 calc(44px + clamp(40px,10vh,110px))}
@@ -536,15 +552,18 @@ html.zoom .posten-satz{font-size:.86rem;line-height:1.38}
 .posten-koffer .schild{display:inline-flex;gap:.35em;white-space:nowrap}
 .posten-koffer .posten-titel{color:var(--tinte)}
 @media (max-width:860px){
-.frage.ziele{display:flex;grid-template-columns:none}
-.frage.ziele .wahl.ziel,.frage.ziele .ziel-welt{flex:0 0 62%;scroll-snap-align:start}
-.frage.ziele .ziel-welt .wahl.ziel{flex:none}
+.frage.ziele{display:grid;grid-template-columns:repeat(3,62%);row-gap:12px}
+.frage.ziele .frage-titel{line-height:1.15}
+.frage.ziele .wahl.ziel,.frage.ziele .ziel-welt{scroll-snap-align:start}
+.ziel-weiter{top:6px;right:var(--rand)}
+.planer .frage{padding-right:calc(var(--rand) + 24px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--rand) - 24px),transparent calc(100% - 2px));mask-image:linear-gradient(90deg,#000 calc(100% - var(--rand) - 24px),transparent calc(100% - 2px))}
+.planer .frage.ziele{-webkit-mask-image:linear-gradient(#000,#000),linear-gradient(90deg,#000 calc(100% - var(--rand) - 24px),transparent calc(100% - 2px));mask-image:linear-gradient(#000,#000),linear-gradient(90deg,#000 calc(100% - var(--rand) - 24px),transparent calc(100% - 2px));-webkit-mask-size:100% 30px,100% 100%;mask-size:100% 30px,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .planer .wahl.ziel{height:104px}
 .koffer-unter{font-size:.84rem;margin:-2px 0 4px}
 }
-@media (max-width:860px){html.zoom .posten-koffer .posten-satz{display:none}html.zoom .koffer-unter{display:none}html.zoom .planer .wahl.ziel{height:82px}html.zoom .ziel-text small{display:none}html.zoom .planer .wahl.ziel.ziel-erde .ziel-text{bottom:27px}}
+@media (max-width:860px){html.zoom .posten-koffer .posten-satz{display:none}html.zoom .koffer-unter{display:none}html.zoom .planer .wahl.ziel{height:60px}html.zoom .frage.ziele{row-gap:8px}html.zoom .ziel-text small{display:none}html.zoom .planer .wahl.ziel.ziel-erde .ziel-text{bottom:27px}}
 @media (min-width:861px) and (max-width:1100px) and (max-height:900px), (min-width:1101px) and (max-height:780px){html.zoom .koffer-unter{display:none}html.zoom .planer .wahl.ziel{height:clamp(92px,15vh,124px)}}
-@media (max-width:860px) and (max-height:780px){html.zoom .koffer-unter{display:none}html.zoom .planer .wahl.ziel{height:88px}}
+@media (max-width:860px) and (max-height:780px){html.zoom .koffer-unter{display:none}html.zoom .planer .wahl.ziel{height:66px}}
 @media (prefers-reduced-motion:reduce){.planer .wahl.ziel,.planer .wahl.ziel img{transition:none}}
 @media (min-width:900px){#koffer .koffer-buehne::before{inset:-9% -12% -6%;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:radial-gradient(closest-side,rgba(251,243,230,.78) 0%,rgba(251,243,230,.62) 55%,rgba(251,243,230,.28) 80%,rgba(251,243,230,0) 100%)}}
 @media (min-width:900px){#koffer .koffer-kasten::before{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}}
@@ -553,7 +572,7 @@ html.zoom .posten-satz{font-size:.86rem;line-height:1.38}
 @media (min-width:900px) and (prefers-reduced-transparency:reduce){#koffer .koffer-buehne::before{background:radial-gradient(closest-side,rgba(251,243,230,.92) 0%,rgba(251,243,230,.8) 60%,rgba(251,243,230,0) 100%)}}
 .beipack.blatt-glas.glas-still.scheibe:not(:has(details[open])){background:none;box-shadow:none;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 0}
 .beipack.blatt-glas.glas-still.scheibe:not(:has(details[open]))::before,.beipack.blatt-glas.glas-still.scheibe:not(:has(details[open]))::after{display:none}
-html.zoom:not(.fahrt) .desk-halt,html.zoom:not(.fahrt) .desktop{will-change:auto}
+html.zoom .desktop:not(.fahrt),html.zoom .desktop:not(.fahrt) .desk-halt{will-change:auto}
 @media (min-width:861px){html.zoom .planer-fragen{padding-top:24px}html.zoom .planer::before{margin:0 -26px;border-radius:22px;-webkit-mask-image:none;mask-image:none;background:var(--glas-ton-dicht);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 18px 40px -28px rgba(29,58,49,.45)}}
 #jobs{overflow-x:clip}
 #jobs .seite-kopf h1{font-size:clamp(2.1rem,1.3rem + 2.4vw,3.4rem);max-width:22ch}
@@ -603,7 +622,7 @@ html.zoom:not(.fahrt) .desk-halt,html.zoom:not(.fahrt) .desktop{will-change:auto
 .fk-weg:focus-visible{outline:3px solid var(--koralle);outline-offset:3px}
 .fk-weg[hidden]{display:none}
 .fk-sozial{padding:0 8px}
-.wa-schwebe{position:fixed;z-index:95;right:clamp(14px,2vw,28px);bottom:calc(18px + env(safe-area-inset-bottom));display:grid;justify-items:end;gap:10px}
+.wa-schwebe{position:fixed;z-index:95;right:clamp(14px,2vw,28px);bottom:calc(18px + env(safe-area-inset-bottom));display:grid;justify-items:end;gap:10px;transition:translate 160ms var(--ease-schub)}
 @media (max-width:1100px){.fuss{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
 .wa-knopf{display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:#1FA855;color:#fff;cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.75),0 14px 30px -10px rgba(16,80,45,.6);transition:transform .2s var(--ease-out)}
 .wa-knopf svg{width:30px;height:30px}
@@ -621,7 +640,7 @@ html.zoom:not(.fahrt) .desk-halt,html.zoom:not(.fahrt) .desktop{will-change:auto
 .wa-wahl[hidden]{display:none}
 @media (hover:hover) and (pointer:fine){.wa-wahl:hover{box-shadow:inset 0 0 0 1.5px var(--tinte)}}
 @keyframes wa-auf{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.wa-menue{animation:none}.wa-knopf{transition:none}}
+@media (prefers-reduced-motion:reduce){.wa-menue{animation:none}.wa-knopf,.wa-schwebe{transition:none}}
 .fuss-knopf{display:flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--tinte);font:inherit;font-weight:500;cursor:pointer}
 @media (hover:hover) and (pointer:fine){.fuss-knopf:hover{text-decoration:underline}}
 .ko-form{display:grid;gap:12px}
@@ -763,6 +782,8 @@ html.js .streifen:not(.aktiv) .weg-stempel{opacity:0}
 .stempel-text .preis .betrag{font-size:1.25rem;letter-spacing:-.01em;font-variant-numeric:normal}
 .stempel-text > span:last-child{display:block;margin-top:3px;color:var(--leise);font-size:.86rem;line-height:1.4}
 .pass-rechts .pass-zeile{position:absolute;z-index:3;left:8%;right:14%;bottom:7.5%;margin:0}
+.pass-rechts .pass-zeile{white-space:normal;height:1em}
+@media (max-width:899px){.pass-rechts .pass-zeile{font-size:min(.72rem, 2.95cqi)}}
 .pass-deckel{left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transform:translateZ(1px) rotateY(-178deg)}
 .deckel-vorn{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(.75px);border-radius:0 var(--ecke) var(--ecke) 0}
 .deckel-innen{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:rotateY(180deg) translateZ(.75px);border-radius:var(--ecke) 0 0 var(--ecke)}
@@ -803,7 +824,8 @@ html.pass-flach .pass-3d{transform-style:flat}
 html.pass-flach .pass-deckel{transform-style:flat;transform:scaleX(-1)}
 html.pass-flach .deckel-vorn{-webkit-backface-visibility:visible;backface-visibility:visible;transform:none}
 html.pass-flach .deckel-innen{-webkit-backface-visibility:visible;backface-visibility:visible;transform:scaleX(-1)}
-html.pass-flach .pass-deckel.deckel-hinten .deckel-vorn,html.pass-flach .pass-deckel:not(.deckel-hinten) .deckel-innen{visibility:hidden}
+.pass-rechts{isolation:isolate}
+.pass-deckel.deckel-hinten .deckel-vorn,.pass-deckel:not(.deckel-hinten) .deckel-innen{visibility:hidden}
 html.pass-flach .pass-kontakt,html.pass-flach .pass-kontakt-links,html.pass-flach .pass-wurf{transform:none}
 html:not(.js) .stufen-abschnitt{background:center/cover no-repeat url("../../bilder/echt-tisch-oben-1280.webp"), var(--papier)}
 .arbeitstag{position:relative;padding-block:clamp(56px,7vw,96px);overflow-x:clip}
@@ -1138,7 +1160,7 @@ html.js .aufklapper-knopf[aria-expanded="false"] + .aufklapper-bereich .aufklapp
 .aus-zitat{margin:18px 0 4px;padding:4px 0 4px 18px;border-left:3px solid var(--koralle-glas)}
 .aus-zitat p{margin:0;font-size:clamp(1.15rem,2vw,1.4rem);font-weight:600;line-height:1.3;color:var(--tinte)}
 .aus-zitat footer{margin-top:6px;font-size:.9rem;color:var(--leise)}
-.lars-wand{list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;grid-auto-flow:dense}
+.lars-wand{position:relative;list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;grid-auto-flow:dense}
 .lars-wand li{position:relative;margin:0;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(29,58,49,.5);transition:transform .95s cubic-bezier(.2,.85,.25,1) calc(var(--i)*45ms),opacity .3s ease;will-change:transform}
 .lars-wand li.gross{grid-column:span 3;grid-row:span 2}
 .lars-wand img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
@@ -1198,6 +1220,7 @@ html.js .aufklapper-knopf[aria-expanded="false"] + .aufklapper-bereich .aufklapp
 .karte-mehr{margin-top:4px}
 .karte-mehr summary{cursor:pointer;display:inline-block;padding:4px 0;font-size:.86rem;font-weight:600;color:var(--koralle-glas);text-decoration:underline;text-underline-offset:3px}
 .karte-mehr > span{display:block;margin-top:4px}
+.karte-mehr summary,.mehr-lesen summary{list-style:none}.karte-mehr summary::-webkit-details-marker,.mehr-lesen summary::-webkit-details-marker{display:none}
 .kopf-mehr p{margin-top:6px}
 .beipack-klapp{margin-top:0}
 .beipack:has(.beipack-klapp:not([open])){padding-top:14px;padding-bottom:14px}
@@ -1234,6 +1257,13 @@ html.js .aufklapper-knopf[aria-expanded="false"] + .aufklapper-bereich .aufklapp
 .quellen-klapp summary{cursor:pointer;font-size:.9rem;font-weight:600;color:var(--leise);padding:6px 0}
 .quellen-klapp summary:hover{color:var(--tinte)}
 .quellen-klapp[open] summary{margin-bottom:4px}
+.bildfolge{list-style:none;counter-reset:bild;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
+.bildfolge li{counter-increment:bild;min-width:0}
+.bildfolge figure{margin:0}
+.bildfolge img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;box-shadow:0 18px 40px -20px rgba(29,58,49,.5)}
+.bildfolge figcaption{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:clamp(1.125rem,1rem + .4vw,1.3rem);font-weight:600;line-height:1.3;color:var(--tinte)}
+.bildfolge figcaption::before{content:counter(bild);flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tinte);color:#fff;font-weight:700;font-size:1rem}
+@media (max-width:699px){.bildfolge{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:899px){
 .aus-experte{grid-template-columns:minmax(0,1fr)}
 .aus-zahlen{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -1396,6 +1426,8 @@ details.frage[open]::details-content{block-size:auto}
 .recht.blatt-glas{max-width:calc(62ch + 2 * clamp(20px,3vw,40px))}
 .recht .seite-kopf{min-height:0;padding:0 0 8px}
 .recht .seite-kopf h1{margin-bottom:12px}
+.recht .seite-kopf h1{overflow-wrap:break-word}
+@media (max-width:600px){#agb-titel{font-size:min(2.25rem, calc((100vw - 66px) / 11.6))}#widerruf-titel{font-size:min(2.25rem, calc((100vw - 66px) / 10.3))}}
 .recht h2{font-size:1.4rem;margin:36px 0 8px}
 .recht h3{margin:24px 0 8px}
 .recht p,.recht li{max-width:62ch;margin-top:10px;color:var(--tinte)}
@@ -1420,6 +1452,13 @@ details.frage[open]::details-content{block-size:auto}
 .fuss-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
 .fuss-links a{display:flex;align-items:center;min-height:44px;color:var(--tinte);text-decoration:none;font-weight:500}
 @media (hover:hover) and (pointer:fine){.fuss-links a:hover{text-decoration:underline}}
+@media (max-width:899px), (pointer:coarse){
+.fuss-links a{padding-inline:8px;margin-inline:-8px}
+.posten-titel{padding:11px 6px;margin:-11px -6px}
+#ziel-weiter{padding:10px 8px;margin:-10px -8px}
+.karte-mehr summary{padding:12px 8px;margin:-8px -8px}
+.passt-dazu a,.au-text .textlink{padding:11px 7px;margin-inline:-7px}
+}
 .fuss-unten{display:grid;gap:2px;margin-top:10px;font-size:.875rem}
 .fuss .widerruf-knopf{background:var(--glas-chip);border-radius:var(--r-chip);box-shadow:var(--chip-schatten), inset 0 0 0 1.5px var(--tinte)}
 .fuss-unten .wahl{justify-self:start;margin-top:10px;background:var(--glas-chip);border-radius:var(--r-chip);box-shadow:var(--chip-schatten), inset 0 0 0 1.5px rgba(29,58,49,.55)}
@@ -1429,10 +1468,12 @@ dialog{--leise:var(--leise-glas);width:min(560px, 100% - 32px);max-height:calc(1
 dialog[open]{opacity:1;transform:none;transition-duration:var(--t-ein);transition-timing-function:var(--feder)}
 @starting-style{dialog[open]{opacity:0;transform:scale(.97)}}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-dialog{background:var(--glas-glanz), var(--glas-ton-dicht);-webkit-backdrop-filter:blur(var(--glas-blur-fenster)) saturate(var(--glas-satt));backdrop-filter:blur(var(--glas-blur-fenster)) saturate(var(--glas-satt))}
+dialog{background:var(--glas-glanz), var(--glas-ton-dicht);-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(var(--glas-blur-fenster)) saturate(var(--glas-satt))}
+@media (max-width:899px), (pointer:coarse){dialog{-webkit-backdrop-filter:blur(12px) saturate(140%)}}
 @media (min-width:601px) and (pointer:fine){
 dialog{-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%);transition:opacity var(--t-aus) ease-out, transform var(--t-aus) ease-out, -webkit-backdrop-filter var(--t-aus) ease-out, backdrop-filter var(--t-aus) ease-out, overlay var(--t-aus) allow-discrete, display var(--t-aus) allow-discrete}
-dialog[open]{-webkit-backdrop-filter:blur(var(--glas-blur-fenster)) saturate(var(--glas-satt));backdrop-filter:blur(var(--glas-blur-fenster)) saturate(var(--glas-satt))}
+dialog[open]{-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(var(--glas-blur-fenster)) saturate(var(--glas-satt))}
+@media (max-width:899px){dialog[open]{-webkit-backdrop-filter:blur(12px) saturate(140%)}}
 @starting-style{dialog[open]{-webkit-backdrop-filter:blur(0px) saturate(100%);backdrop-filter:blur(0px) saturate(100%)}}
 dialog::backdrop{-webkit-backdrop-filter:blur(3px) saturate(110%);backdrop-filter:blur(3px) saturate(110%)}
 }
@@ -1496,8 +1537,8 @@ html.vt-zurueck::view-transition-new(fenster){animation:fenster-inhalt-ein 150ms
 @keyframes fenster-inhalt-aus{to{opacity:0}}
 @keyframes fenster-inhalt-ein{from{opacity:0}}
 .daumen{position:fixed;z-index:90;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;min-height:52px;margin-inline:auto;box-shadow:0 0 0 2px rgba(255,255,255,.6), var(--schatten-hover);translate:0 calc(-1 * var(--ueber-fuss, 0px));visibility:hidden;transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom)));transition:transform 180ms ease-out, visibility 0s linear 180ms}
-.daumen.an{visibility:visible;transform:none;transition:transform var(--t-ein) var(--ease-schub)}
-.daumen.an:active{transform:scale(.97);transition-duration:var(--t-druck)}
+.daumen.an{visibility:visible;transform:none;transition:transform var(--t-ein) var(--ease-schub) 90ms}
+.daumen.an:active{transform:scale(.97);transition-duration:var(--t-druck);transition-delay:0s}
 @media (min-width:1101px){.daumen{display:none}}
 html:not(.js) .daumen{display:none}
 @supports (animation-timeline: view()) {
@@ -1510,7 +1551,7 @@ html.bewegt #karte .land .balken{animation:balken-auslaufen linear both;animatio
 @keyframes balken-auslaufen{from{scale:0 1}}
 @keyframes stempel-landet{0%{opacity:0;scale:1.14}60%{opacity:1;scale:.985}100%{opacity:1;scale:1}}
 @media (prefers-reduced-motion:reduce){
-html.js .lader,html.js.lader-an .lader{display:none}
+html.lader-an::before,html.lader-an::after,html.lader-an body::before,html.lader-an body::after{display:none}
 *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 details.frage::details-content,dialog::backdrop{transition:none!important}
@@ -1566,7 +1607,7 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
 .arbeitgeber-blatt .hero-knoepfe{margin:22px 0 16px}</style>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href]"},{"not":{"selector_matches":"a[href^='#'], a[href^='mailto:'], a[href^='http'], a[href='./'], a[href='../'], a[href='/'], a[target], a[download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"selector_matches":"a[href='./'], a[href='../'], a[href='/']"},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://workfromparadise.de/#organisation","name":"Work From Paradise","url":"https://workfromparadise.de/","email":"info@workfromparadise.de","parentOrganization":{"@type":"Organization","name":"MTG LLC","address":{"@type":"PostalAddress","addressRegion":"New Mexico","addressCountry":"US"}},"areaServed":[{"@type":"Country","name":"Thailand"},{"@type":"Country","name":"Vietnam"},{"@type":"Country","name":"Indonesien"},{"@type":"Country","name":"Malaysia"},{"@type":"Country","name":"Philippinen"},{"@type":"Country","name":"Singapur"},{"@type":"Country","name":"Australien"}],"knowsLanguage":["de","en"],"sameAs":["https://www.youtube.com/@workfromparadise_de","https://www.instagram.com/workfromparadise.de/","https://www.trustpilot.com/review/workfromparadise.de"]},{"@type":"WebSite","@id":"https://workfromparadise.de/#website","url":"https://workfromparadise.de/","name":"Work From Paradise","inLanguage":"de-DE","publisher":{"@id":"https://workfromparadise.de/#organisation"}},{"@type":"WebPage","@id":"https://workfromparadise.de/australien/work-and-travel/#webseite","url":"https://workfromparadise.de/australien/work-and-travel/","name":"Work and Travel Australien: Visum bis 35, auch über 30","description":"Work and Travel in Australien geht für Deutsche jetzt bis 35. Was du mitbringen musst, welche Jobs zählen und was beim zweiten Jahr neu ist.","inLanguage":"de-DE","isPartOf":{"@id":"https://workfromparadise.de/#website"},"about":{"@id":"https://workfromparadise.de/#organisation"},"dateModified":"2026-12-07","breadcrumb":{"@id":"https://workfromparadise.de/australien/work-and-travel/#brotkrumen"}},{"@type":"BreadcrumbList","@id":"https://workfromparadise.de/australien/work-and-travel/#brotkrumen","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://workfromparadise.de/"},{"@type":"ListItem","position":2,"name":"Australien","item":"https://workfromparadise.de/australien/"},{"@type":"ListItem","position":3,"name":"Work and Travel","item":"https://workfromparadise.de/australien/work-and-travel/"}]},{"@type":"FAQPage","@id":"https://workfromparadise.de/australien/work-and-travel/#fragen","url":"https://workfromparadise.de/australien/work-and-travel/","inLanguage":"de-DE","isPartOf":{"@id":"https://workfromparadise.de/#website"},"mainEntity":[{"@type":"Question","name":"Geht Work and Travel in Australien mit über 30?","acceptedAnswer":{"@type":"Answer","text":"Ja. Deutsche können das Working-Holiday-Visum seit dem 1. Juli 2026 bis einschließlich 35 beantragen. Es zählt dein Alter am Tag des Antrags, nicht am Tag der Einreise."}},{"@type":"Question","name":"Bis zu welchem Alter geht Work and Travel in Australien?","acceptedAnswer":{"@type":"Answer","text":"Mit deutschem Pass bis 35: Den Antrag kannst du bis zum Tag vor deinem 36. Geburtstag stellen. Mit österreichischem Pass ist mit 30 Schluss, weil dort ein anderes Visum gilt."}},{"@type":"Question","name":"Welche Voraussetzungen gibt es für Work and Travel in Australien?","acceptedAnswer":{"@type":"Answer","text":"Du bist beim Antrag 18 bis 35 Jahre alt, hast einen deutschen Pass, reist ohne Kinder und stellst den Antrag von außerhalb Australiens. Dazu kommen die Anforderungen der Behörde an Gesundheit und Führungszeugnis. Ob du das Visum bekommst, entscheidet allein die Behörde."}},{"@type":"Question","name":"Welche Jobs gibt es bei Work and Travel in Australien?","acceptedAnswer":{"@type":"Answer","text":"Das Visum schreibt dir keinen Beruf vor. Für ein zweites oder drittes Jahr zählt aber nur bestimmte Arbeit, zum Beispiel Landwirtschaft, Bergbau und Bau im regionalen Australien. Mit Ausbildung und Berufserfahrung kommt auch Facharbeit in Frage, zum Beispiel in der Mine."}},{"@type":"Question","name":"Was ist beim zweiten und dritten Jahr neu?","acceptedAnswer":{"@type":"Answer","text":"Seit dem 28. November 2026 gibt es einen neuen Weg mit Registrierung und Auslosung. Fürs zweite Jahr sind dabei mindestens vier Monate anerkannte Arbeit nötig, fürs dritte weiter mindestens sechs. Der alte Weg ohne Auslosung (zweites Jahr: drei Monate) geht nur noch, wenn der Antrag bis einschließlich 28. Februar 2027 gestellt ist und dabei alle alten Bedingungen erfüllt sind. Ab dem 1. März 2027 geht es nur mit Auslosung, und eine Einladung ist nicht garantiert."}},{"@type":"Question","name":"Was kostet Work and Travel in Australien?","acceptedAnswer":{"@type":"Answer","text":"Die Visumgebühr zahlst du beim Antrag direkt an die australische Behörde. Dazu kommt ein Geldnachweis, das Geld bleibt aber deins. Was der Start insgesamt kostet und wo du sparst, rechnet Lars im Gespräch mit dir durch."}},{"@type":"Question","name":"Brauche ich für Work and Travel in Australien eine Organisation?","acceptedAnswer":{"@type":"Answer","text":"Nein. Du kannst den Antrag selbst online bei der australischen Behörde stellen, und über das Visum entscheidet allein die Behörde. Eine Organisation ist dafür keine Pflicht."}}]}]}</script>
-<script src="../../assets/wfp.19c1fa828f.js" defer></script>
+<script src="../../assets/wfp.900907fb01.js" defer></script>
 </head>
 <body>
 <a class="weiter" href="#inhalt">Zum Inhalt springen</a>
