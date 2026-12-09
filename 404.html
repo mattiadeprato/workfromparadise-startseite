@@ -720,10 +720,10 @@ html.js .streifen:not(.aktiv) .weg-stempel{opacity:0}
 .wege-tabs{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.6rem),1fr));border:0;border-radius:var(--r-chip);background:var(--glas-chip);box-shadow:var(--chip-schatten)}
 .wege-tabs .wahl{justify-content:center;min-height:48px;padding:4px 8px;border:0;border-radius:var(--r-chip);font-size:.9rem;line-height:1.2;text-align:center}
 .tab-marke{border-radius:var(--r-chip)}
-.wege-streifen{order:2;height:auto;display:flex;gap:12px;margin:14px 0 -26px;padding:0 var(--rand) 30px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;transition:none}
+.wege-streifen{order:2;height:auto;width:100%;min-width:0;max-width:100%;display:flex;gap:12px;margin:14px 0 -26px;padding:0 var(--rand) 30px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;transition:none}
 .wege-streifen::-webkit-scrollbar{display:none}
 .wege-streifen:focus-visible{outline-offset:-4px}
-.streifen{flex:0 0 80%;max-width:420px;aspect-ratio:5/6;scroll-snap-align:center}
+.streifen{--sw:min(calc((100vw - 2 * var(--rand)) * .8), 420px);flex:0 0 var(--sw);width:var(--sw);height:calc(var(--sw) * 1.2);align-self:flex-start;scroll-snap-align:center}
 .weg-panels{order:3;position:relative;isolation:isolate;margin:14px var(--rand) 0}
 .wege-kopf::before,.weg-panels::before{content:"";position:absolute;z-index:-1;inset:calc(-1 * var(--schleier-aus)) calc(-1 * (var(--rand) + var(--schleier-aus)));pointer-events:none;background:var(--glas-ton-dicht);-webkit-mask-image:var(--schleier-maske);-webkit-mask-composite:source-in;mask-image:var(--schleier-maske);mask-composite:intersect}
 }
