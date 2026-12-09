@@ -350,6 +350,7 @@ html.intro.intro-aus:not(.intro-schnell) .schirm-licht,html.intro.intro-aus:not(
 .held-oben{flex:none;width:var(--spalte);margin-left:var(--held-links);container-type:inline-size}
 .blickfang{font-style:italic;font-weight:700;font-size:clamp(2.125rem, 12.5cqi, 4.25rem);line-height:.98;letter-spacing:-.02em;text-wrap:balance;color:var(--tinte)}
 #start h1{margin-top:20px;font-weight:600;font-size:clamp(1.15rem, 1rem + .6vw, 1.5rem);line-height:1.3;letter-spacing:0;max-width:30ch;color:var(--tinte)}
+#start h1{display:inline-block;max-width:none;margin-top:18px;padding:6px 12px 7px;background:#FFFDF6;font-style:italic;font-weight:700;font-size:clamp(.98rem, .9rem + .4vw, 1.2rem);line-height:1.25;border-radius:5px;box-shadow:0 1px 0 rgba(29,58,49,.06),0 12px 24px -14px rgba(29,58,49,.42);transform:rotate(-2deg);transform-origin:0 50%}
 .held-oben .vorspann{margin-top:12px;color:var(--tinte)}
 .held .hero-knoepfe{margin-top:24px;gap:10px}
 .held .hero-knoepfe .knopf{padding-inline:18px}
@@ -1260,6 +1261,13 @@ html.js .aufklapper-knopf[aria-expanded="false"] + .aufklapper-bereich .aufklapp
 .bildfolge figcaption{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:clamp(1.125rem,1rem + .4vw,1.3rem);font-weight:600;line-height:1.3;color:var(--tinte)}
 .bildfolge figcaption::before{content:counter(bild);flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tinte);color:#fff;font-weight:700;font-size:1rem}
 @media (max-width:699px){.bildfolge{grid-template-columns:minmax(0,1fr)}}
+.wege-karten li.mit-bild{overflow:hidden;padding-top:0}
+.wege-karten .karte-bild{display:block;width:calc(100% + 28px);max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;margin:0 -14px 12px}
+@media (max-width:699px){.wege-karten .karte-bild{aspect-ratio:2/1}}
+.bildfolge.ohne-nummern figcaption::before{content:none}
+.kopf-kontakt{margin:6px 0 0;font-size:1rem;line-height:1.45}
+.kopf-kontakt a{display:inline-block;padding-block:13px;margin-block:-13px;font-weight:600}
+.schluss-text{margin:-8px 0 0;max-width:52ch}
 @media (max-width:899px){
 .aus-experte{grid-template-columns:minmax(0,1fr)}
 .aus-zahlen{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -1446,6 +1454,7 @@ details.frage[open]::details-content{block-size:auto}
 .fuss-oben{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;padding-bottom:18px;border-bottom:1px solid var(--linie)}
 .fuss-marke{display:flex;flex-wrap:wrap;align-items:center;gap:6px 32px}
 .fuss-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
+.fuss-ratgeber{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:18px;font-size:.8rem;line-height:1.6;opacity:.72}.fuss-ratgeber a{color:inherit;text-decoration:none;padding:10px 0;margin:-6px 0}.fuss-ratgeber a:hover,.fuss-ratgeber a:focus-visible{text-decoration:underline;opacity:1}
 .fuss-links a{display:flex;align-items:center;min-height:44px;color:var(--tinte);text-decoration:none;font-weight:500}
 @media (hover:hover) and (pointer:fine){.fuss-links a:hover{text-decoration:underline}}
 @media (max-width:899px), (pointer:coarse){
@@ -1786,6 +1795,7 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
       </div>
       <button class="wa-knopf" id="wa-knopf" type="button" aria-expanded="false" aria-controls="wa-menue" aria-label="Kontakt: Termin, WhatsApp oder Nachricht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></button>
     </div>
+    <nav class="fuss-ratgeber" aria-label="Länder und Ratgeber"><a href="../thailand/">Thailand</a><a href="../thailand/dtv-visum/">DTV-Visum</a><a href="../thailand/arbeiten/">Arbeiten in Thailand</a><a href="../ueberwintern-thailand/">Überwintern in Thailand</a><a href="../bali/">Bali</a><a href="../philippinen/">Philippinen</a><a href="../malaysia/">Malaysia</a><a href="../vietnam/">Vietnam</a><a href="../australien/work-and-travel/">Work and Travel Australien</a><a href="../australien/fifo/">FIFO Australien</a><a href="../auswandern-als-rentner/">Als Rentner auswandern</a><a href="../digitaler-nomade/">Digitaler Nomade</a><a href="../workation/">Workation</a><a href="../deutschland-abmelden/">Deutschland abmelden</a></nav>
     <nav class="fuss-links" aria-label="Rechtliches">
       <a href="../einreise-ohne-visum/">Einreise ohne Visum</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../agb/">AGB</a><a href="../widerruf/">Widerruf</a><a href="/weltkarte/">Weltkarte</a><button class="fuss-knopf" type="button" data-fenster="f-kontakt">Kontakt</button><a href="../for-employers/" lang="en" hreflang="en">For employers</a>
     </nav>
