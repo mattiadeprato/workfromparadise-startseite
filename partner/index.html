@@ -1761,43 +1761,9 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
       <ul class="pa-vorteile"><li><b>Free listing</b><span>Free for now. No commission, no contract, no obligation.</span></li><li><b>Customers who already trust you</b><span>People come prepared and recommended by us, not as random walk-ins.</span></li><li><b>Right where people look</b><span>Your business, your face and your WhatsApp on our world map.</span></li><li><b>Grow with us</b><span>Partners with many requests can later become premium partners with extra visibility. Always your choice.</span></li></ul>
       <p class="pa-beispiele"><span>Scooter rental</span><span>Dive school</span><span>Surf school</span><span>Barber &amp; hair</span><span>Airbnb host</span><span>Coworking</span><span>Café</span><span>Tour guide</span><span>Laundry</span><span>Phone &amp; SIM</span><span>and more</span></p>
       <h3 class="pa-h3">Join the map in two minutes</h3>
-      <form class="et-form pa-form" id="pa-form" method="post" action="#" novalidate>
-        <input type="hidden" name="sprache" value="en">
-        <div class="et-raster">
-          <label class="ko-feld"><span>Business name *</span><input name="business" maxlength="80" required></label>
-          <label class="ko-feld"><span>Category *</span><select name="category" required><option value="">Please choose</option><option value="Scooter rental">Scooter rental</option><option value="Dive school">Dive school</option><option value="Surf school">Surf school</option><option value="Barber or hair salon">Barber or hair salon</option><option value="Accommodation host">Accommodation host</option><option value="Coworking">Coworking</option><option value="Café or restaurant">Café or restaurant</option><option value="Tour guide">Tour guide</option><option value="Laundry">Laundry</option><option value="Phone and SIM">Phone and SIM</option><option value="Other">Other</option></select></label>
-          <label class="ko-feld"><span>City and country *</span><input name="city" maxlength="80" required placeholder="Da Nang, Vietnam"></label>
-          <label class="ko-feld"><span>Google Maps link</span><input name="maps" maxlength="300" inputmode="url" placeholder="optional"></label>
-          <label class="ko-feld"><span>Your name *</span><input name="name" maxlength="60" autocomplete="name" required></label>
-          <label class="ko-feld"><span>Languages you speak *</span><input name="languages" maxlength="80" required placeholder="English, Vietnamese"></label>
-          <label class="ko-feld"><span>WhatsApp number *</span><input name="whatsapp" maxlength="30" autocomplete="tel" inputmode="tel" required placeholder="+84 90 123 4567"></label>
-          <label class="ko-feld"><span>Email *</span><input name="email" type="email" maxlength="120" autocomplete="email" required></label>
-        </div>
-        <label class="ko-feld"><span>What do you offer? 2 to 3 sentences *</span><textarea name="offer" rows="3" maxlength="400" required placeholder="What makes you good, and how can you help newcomers?"></textarea></label>
-        <label class="ko-feld"><span>Website or Instagram</span><input name="web" maxlength="120" placeholder="optional"></label>
-        <div class="pa-fotos">
-          <label class="et-foto pa-foto-feld"><input type="file" name="photo_business" accept="image/*" required><span class="et-foto-leer"><b>Photo of your business *</b><small>Max. 10 MB</small></span><img alt="Preview of your business photo" hidden></label>
-          <label class="et-foto pa-foto-feld"><input type="file" name="photo_you" accept="image/*" required><span class="et-foto-leer"><b>Photo of you *</b><small>So people know who they meet. Max. 10 MB</small></span><img alt="Preview of your photo" hidden></label>
-        </div>
-        <fieldset class="et-ja">
-          <legend>So we may list you</legend>
-          <label><input type="checkbox" name="ok_list" required> I allow Work From Paradise to show my business name, category, city, description, languages, photos, WhatsApp number, email and links on workfromparadise.de and on its world map. *</label>
-          <label><input type="checkbox" name="ok_social"> Optional: I allow Work From Paradise to also share my listing on its Instagram and TikTok. I understand shared posts cannot always be fully removed.</label>
-          <label><input type="checkbox" name="ok_photos" required> The photos are mine or I have the rights to them, and everyone on them agrees. *</label>
-          <label><input type="checkbox" name="ok_18" required> I am at least 18 years old and allowed to represent this business. *</label>
-          <p class="klein">Controller: MTG LLC (Work From Paradise). We keep your details to show your listing, until you ask us to remove it. You can be removed at any time by WhatsApp or email to info@workfromparadise.de. The listing is free and you can leave whenever you want. More in the privacy policy at the bottom of this page.</p>
-          <details class="pa-ds" lang="en"><summary>Privacy in short (English)</summary>
-            <p><b>Controller:</b> MTG LLC, operating Work From Paradise, info@workfromparadise.de.</p>
-            <p><b>What and why:</b> We use the details and photos you enter here to review your listing and, once approved, to show it on workfromparadise.de and our world map. We only show what you allow above.</p>
-            <p><b>Legal basis:</b> your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time by WhatsApp or email; we then remove your listing. Withdrawal does not affect what happened before.</p>
-            <p><b>Who receives it:</b> our form service Tally (Tally BV, Belgium, servers in the EU; notification emails may pass through SendGrid in the USA). If you send us your details by WhatsApp instead, WhatsApp (Meta) processes them. Posts on Instagram or TikTok only if you tick that box; content shared there cannot always be fully removed.</p>
-            <p><b>How long:</b> as long as you are listed. Entries we do not publish are deleted within 6 months.</p>
-            <p><b>Your rights:</b> access, correction, deletion, restriction, objection, data portability and complaint to a data protection authority. Full privacy policy (German): see “Datenschutz” at the bottom of this page.</p>
-          </details>
-        </fieldset>
-        <div class="et-tat"><button class="knopf" type="submit">Join the map</button></div>
-        <p class="ko-meldung" id="pa-meldung" role="status" aria-live="polite"></p>
-      </form>
+      <iframe class="tally-rahmen" id="pa-form-tally" data-src="https://tally.so/embed/GezMXj?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="820" frameborder="0" marginheight="0" marginwidth="0" title="Join the map" style="border:0;border-radius:14px;background:rgba(255,255,255,.55)"></iframe>
+<script>(function(){var f=document.currentScript.previousElementSibling,p=new URLSearchParams(location.search),z=[];["von"].forEach(function(k){var v=p.get(k);if(v&&/^[\p{L}\p{N}._\-]{2,40}$/u.test(v))z.push(k+"="+encodeURIComponent(v));});var l=document.documentElement.lang;if(l)z.push("sprache="+l);f.src=f.dataset.src+(z.length?"&"+z.join("&"):"");})();</script>
+<script async src="https://tally.so/widgets/embed.js"></script>
     </section>
 
   </div>

@@ -1703,63 +1703,9 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
         <h2 id="tp-t">Teil deinen Tipp mit der Community.</h2>
         <p>Du hast etwas Gutes entdeckt? Trag es hier ein. Wir prüfen es kurz und stellen es mit deinem Namen auf unsere <a class="textlink" href="../weltkarte/">Weltkarte</a>.</p>
       </div>
-      <form class="et-form" id="tp-form" method="post" action="#" novalidate>
-        <fieldset class="tp-art">
-          <legend>Was möchtest du teilen?</legend>
-          <label class="tp-wahl e-tipp"><input type="radio" name="art" value="tipp" checked><span><b>Geheimtipp</b><small>Strand, Wasserfall, Klippe, Tauchspot, Restaurant</small></span></label>
-          <label class="tp-wahl e-partner"><input type="radio" name="art" value="partner"><span><b>Local Partner</b><small>Guide, Rollerverleih, Friseur, Tauchschule</small></span></label>
-          <label class="tp-wahl e-mitglied"><input type="radio" name="art" value="mitglied"><span><b>Mich selbst</b><small>als Mitglied auf die Karte</small></span></label>
-        </fieldset>
-
-        <div class="et-raster">
-          <label class="ko-feld"><span>Dein Name in der Community *</span><input name="von" id="tp-von" maxlength="40" required placeholder="z. B. Lena94"></label>
-          <label class="ko-feld"><span>Instagram oder TikTok</span><input name="kanal" maxlength="60" placeholder="freiwillig, z. B. @lena94"></label>
-        </div>
-
-        <div class="tp-teil" data-fuer="tipp">
-          <div class="et-raster">
-            <label class="ko-feld"><span>Was ist es? *</span><select name="tipp_typ" required><option value="">Bitte wählen</option><option>Strand</option><option>Wasserfall</option><option>Klippe oder Aussicht</option><option>Tauchspot</option><option>Restaurant oder Warung</option><option>Café</option><option>Sonstiges</option></select></label>
-            <label class="ko-feld"><span>Name des Ortes *</span><input name="tipp_name" maxlength="80" required placeholder="z. B. Klippen bei Sonnenuntergang"></label>
-          </div>
-        </div>
-        <div class="tp-teil" data-fuer="partner" hidden>
-          <div class="et-raster">
-            <label class="ko-feld"><span>Name des Geschäfts oder des Guides *</span><input name="partner_name" maxlength="80" required></label>
-            <label class="ko-feld"><span>Was macht er? *</span><select name="partner_typ" required><option value="">Bitte wählen</option><option>Guide oder Tour</option><option>Rollerverleih</option><option>Friseur</option><option>Tauchschule</option><option>Surfschule</option><option>Unterkunft</option><option>Café oder Restaurant</option><option>Sonstiges</option></select></label>
-            <label class="ko-feld"><span>WhatsApp des Partners *</span><input name="partner_wa" maxlength="30" inputmode="tel" required placeholder="z. B. +84 90 123 4567"></label>
-            <label class="ko-feld"><span>Welche Sprachen spricht er?</span><input name="partner_sprachen" maxlength="80" placeholder="z. B. Englisch, Vietnamesisch"></label>
-          </div>
-        </div>
-        <div class="tp-teil" data-fuer="mitglied" hidden>
-          <div class="et-raster">
-            <label class="ko-feld"><span>Was machst du? *</span><input name="mitglied_beruf" maxlength="80" required placeholder="z. B. Freelancer im Marketing"></label>
-            <label class="ko-feld"><span>Seit wann bist du dort?</span><input name="mitglied_seit" maxlength="40" placeholder="z. B. seit März"></label>
-          </div>
-        </div>
-
-        <div class="et-raster">
-          <label class="ko-feld"><span>Wo? Stadt oder Insel, Land *</span><input name="ort" maxlength="80" required placeholder="z. B. Nusa Penida, Bali"></label>
-          <label class="ko-feld tp-maps"><span>Google-Maps-Link <em class="tp-pflicht">*</em></span><input name="maps" maxlength="300" inputmode="url" placeholder="In Google Maps auf „Teilen“ tippen, Link kopieren"></label>
-        </div>
-        <label class="ko-feld"><span id="tp-text-label">Dein Tipp in 2 Sätzen *</span><textarea name="text" rows="3" maxlength="400" required placeholder="Was ist besonders, und worauf muss man achten?"></textarea></label>
-        <div class="tp-fotos">
-          <label class="et-foto"><input type="file" name="foto" accept="image/*"><span class="et-foto-leer"><b id="tp-foto1">Foto vom Ort *</b><small>Höchstens 10 MB</small></span><img alt="Vorschau" hidden></label>
-          <label class="et-foto tp-foto2" hidden><input type="file" name="foto_person" accept="image/*"><span class="et-foto-leer"><b>Foto vom Partner</b><small>freiwillig, höchstens 10 MB</small></span><img alt="Vorschau" hidden></label>
-        </div>
-        <label class="ko-feld"><span>Deine WhatsApp-Nummer oder E-Mail für Rückfragen *</span><input name="rueckfrage" maxlength="120" required placeholder="bleibt privat"></label>
-
-        <fieldset class="et-ja">
-          <legend>Damit wir es zeigen dürfen</legend>
-          <label class="tp-haken" data-fuer="partner" hidden><input type="checkbox" name="ok_partner"> Der Partner hat mir vor Ort gesagt, dass er auf eurer Karte stehen möchte. Mir ist klar: Ihr schickt ihm vorher eure Partner-Seite per WhatsApp und zeigt ihn erst nach seinem eigenen Ja. *</label>
-          <label><input type="checkbox" name="ok_zeigen" required> Ihr dürft meinen Eintrag (Ort, Text und Fotos, bei mir als Mitglied auch, was ich mache und seit wann) mit meinem Community-Namen und, falls eingetragen, meinem Instagram- oder TikTok-Namen auf workfromparadise.de und der Weltkarte zeigen. *</label>
-          <label><input type="checkbox" name="ok_foto" required> Die Fotos habe ich selbst gemacht oder habe die Rechte daran, und alle Personen darauf sind einverstanden. *</label>
-          <label><input type="checkbox" name="ok_18" required> Ich bin mindestens 18 Jahre alt. *</label>
-          <p class="klein">Verantwortlich ist MTG LLC (Work From Paradise). Wir prüfen jeden Eintrag, bevor er online geht, und zeigen ihn, bis du ihn zurücknimmst: per WhatsApp oder E-Mail an info@workfromparadise.de. Ortsdaten entfernen wir aus den Fotos. Deine Nummer und deine E-Mail veröffentlichen wir nie. Einen Partner, den du einträgst, fragen wir vor der Freischaltung selbst per WhatsApp; er bekommt dabei unsere Partner-Seite mit allen Infos in seiner Sprache. Mehr dazu in der Datenschutzerklärung, unten auf dieser Seite.</p>
-        </fieldset>
-        <div class="et-tat"><button class="knopf" type="submit">Abschicken</button></div>
-        <p class="ko-meldung" id="tp-meldung" role="status" aria-live="polite"></p>
-        <p class="klein">Ein Geschäft möchte sich selbst eintragen? Zeig ihm unsere <a class="textlink" href="../partner/">Partner-Seite in seiner Sprache</a>.</p>
-      </form>
+      <iframe class="tally-rahmen" id="tp-form-tally" data-src="https://tally.so/embed/e56bKq?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="820" frameborder="0" marginheight="0" marginwidth="0" title="Tipp teilen" style="border:0;border-radius:14px;background:rgba(255,255,255,.55)"></iframe>
+<script>(function(){var f=document.currentScript.previousElementSibling,p=new URLSearchParams(location.search),z=[];["von"].forEach(function(k){var v=p.get(k);if(v&&/^[\p{L}\p{N}._\-]{2,40}$/u.test(v))z.push(k+"="+encodeURIComponent(v));});var l=document.documentElement.lang;if(l)z.push("sprache="+l);f.src=f.dataset.src+(z.length?"&"+z.join("&"):"");})();</script>
+<script async src="https://tally.so/widgets/embed.js"></script>
     </section>
 
   </div>

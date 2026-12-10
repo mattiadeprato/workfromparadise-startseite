@@ -1693,35 +1693,9 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
         <p>Ein Foto, ein paar Sätze, fertig. Dauert zwei Minuten. Wir zeigen deine Karte auf der Seite „Erfahrungen“, damit andere sehen, dass es geht.</p>
       </div>
       <figure class="et-beispiel"><img src="../bilder/beispielkarte-markus-440.webp" srcset="../bilder/beispielkarte-markus-440.webp 440w, ../bilder/beispielkarte-markus-880.webp 880w" sizes="(max-width:640px) 80vw, 300px" width="440" height="505" alt="Beispiel einer fertigen Karte: Foto von Markus Schneider in Westaustralien, sein Satz, seine Geschichte, Beruf und Weg von Dortmund nach Perth" loading="lazy"><figcaption>So sieht deine Karte aus. Beispiel, Person und Foto ausgedacht.</figcaption></figure>
-      <form class="et-form" id="et-form" method="post" action="#" novalidate>
-        <label class="et-foto" id="et-foto-feld">
-          <input type="file" name="foto" accept="image/*" id="et-foto" required>
-          <span class="et-foto-leer" id="et-foto-leer"><b>Foto auswählen</b><small>Am besten du vor Ort, Querformat. Höchstens 10 MB.</small></span>
-          <img id="et-vorschau" alt="Vorschau deines Fotos" hidden>
-        </label>
-        <div class="et-raster">
-          <label class="ko-feld"><span>Vorname *</span><input name="vorname" maxlength="40" autocomplete="given-name" required></label>
-          <label class="ko-feld"><span>Alter</span><input name="alter" inputmode="numeric" maxlength="3" placeholder="freiwillig"></label>
-          <label class="ko-feld"><span>Was machst du beruflich? *</span><input name="beruf" maxlength="80" required placeholder="z. B. Designerin, remote angestellt"></label>
-          <label class="ko-feld"><span>Woher kommst du?</span><input name="von" maxlength="60" placeholder="z. B. Köln"></label>
-          <label class="ko-feld"><span>Wo bist du jetzt? *</span><input name="wo" maxlength="80" required placeholder="z. B. Chiang Mai, Thailand"></label>
-          <label class="ko-feld"><span>Seit wann?</span><input name="seit" maxlength="40" placeholder="z. B. seit März 2027"></label>
-        </div>
-        <label class="ko-feld"><span>Dein Satz in einer Zeile *</span><input name="satz" maxlength="70" required placeholder="z. B. Die Wohnungstipps waren Gold wert."></label>
-        <label class="ko-feld"><span>Deine Geschichte, 2 bis 5 Sätze *</span><textarea name="geschichte" rows="4" maxlength="600" required placeholder="Wie war es vorher, was hat dir geholfen, wie ist es jetzt?"></textarea></label>
-        <label class="ko-feld"><span>Instagram oder TikTok</span><input name="kanal" maxlength="60" placeholder="freiwillig, z. B. @deinname"><small class="et-hilfe">Zeigen wir nur, wenn du es einträgst.</small></label>
-        <label class="ko-feld"><span>WhatsApp-Nummer oder E-Mail für Rückfragen *</span><input name="rueckfrage" maxlength="120" autocomplete="tel" required placeholder="z. B. +49 170 1234567 (bleibt privat)"></label>
-        <fieldset class="et-ja">
-          <legend>Damit wir deine Karte zeigen dürfen</legend>
-          <label><input type="checkbox" name="ja_zeigen" required> Ihr dürft meine Karte auf workfromparadise.de zeigen: Foto, Vorname, Alter, Beruf, woher ich komme, wo ich jetzt bin, seit wann, meinen Satz, meine Geschichte und, falls eingetragen, meinen Instagram- oder TikTok-Namen. *</label>
-          <label><input type="checkbox" name="ja_sozial"> Freiwillig: Ihr dürft meine Karte auch auf euren Kanälen bei Instagram und TikTok zeigen. Mir ist klar, dass geteilte Beiträge dort nicht immer ganz zurückgeholt werden können.</label>
-          <label><input type="checkbox" name="ja_foto" required> Das Foto habe ich selbst gemacht oder habe die Rechte daran, und ich erlaube Work From Paradise, es für diese Karte zu nutzen. Alle Personen auf dem Foto sind damit einverstanden. *</label>
-          <label><input type="checkbox" name="ja_18" required> Ich bin mindestens 18 Jahre alt. *</label>
-          <p class="klein">Verantwortlich ist MTG LLC (Work From Paradise). Wir speichern deine Angaben, um deine Karte zu zeigen, und nur so lange, bis du die Einwilligung zurücknimmst. Vor dem Zeigen entfernen wir Ortsdaten aus dem Foto. Zurücknehmen geht jederzeit per WhatsApp oder E-Mail an info@workfromparadise.de, dann nehmen wir deine Karte herunter. Deine Nummer und deine E-Mail-Adresse veröffentlichen wir nie. Mehr dazu in der Datenschutzerklärung, unten auf dieser Seite.</p>
-        </fieldset>
-        <div class="et-tat"><button class="knopf" type="submit">Postkarte abschicken</button></div>
-        <p class="ko-meldung" id="et-meldung" role="status" aria-live="polite"></p>
-      </form>
+      <iframe class="tally-rahmen" id="et-form-tally" data-src="https://tally.so/embed/2jNMlV?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="820" frameborder="0" marginheight="0" marginwidth="0" title="Postkarte schicken" style="border:0;border-radius:14px;background:rgba(255,255,255,.55)"></iframe>
+<script>(function(){var f=document.currentScript.previousElementSibling,p=new URLSearchParams(location.search),z=[];["von"].forEach(function(k){var v=p.get(k);if(v&&/^[\p{L}\p{N}._\-]{2,40}$/u.test(v))z.push(k+"="+encodeURIComponent(v));});var l=document.documentElement.lang;if(l)z.push("sprache="+l);f.src=f.dataset.src+(z.length?"&"+z.join("&"):"");})();</script>
+<script async src="https://tally.so/widgets/embed.js"></script>
     </section>
 
   </div>

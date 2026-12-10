@@ -1761,43 +1761,9 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
       <ul class="pa-vorteile"><li><b>Đăng miễn phí</b><span>Hiện tại miễn phí. Không hoa hồng, không hợp đồng, không ràng buộc.</span></li><li><b>Khách hàng đã tin tưởng bạn</b><span>Khách đã tìm hiểu trước và được chúng tôi giới thiệu, không phải khách vãng lai.</span></li><li><b>Ngay nơi mọi người tìm kiếm</b><span>Cơ sở của bạn, gương mặt của bạn và WhatsApp của bạn trên bản đồ thế giới của chúng tôi.</span></li><li><b>Cùng phát triển</b><span>Đối tác nhận nhiều yêu cầu sau này có thể trở thành đối tác cao cấp với độ hiển thị cao hơn. Luôn do bạn quyết định.</span></li></ul>
       <p class="pa-beispiele"><span>Cho thuê xe máy</span><span>Trường dạy lặn</span><span>Trường lướt sóng</span><span>Cắt tóc</span><span>Chủ nhà Airbnb</span><span>Coworking</span><span>Quán cà phê</span><span>Hướng dẫn viên</span><span>Giặt ủi</span><span>Điện thoại &amp; SIM</span><span>và nhiều hơn</span></p>
       <h3 class="pa-h3">Tham gia bản đồ trong hai phút</h3>
-      <form class="et-form pa-form" id="pa-form" method="post" action="#" novalidate>
-        <input type="hidden" name="sprache" value="vi">
-        <div class="et-raster">
-          <label class="ko-feld"><span>Tên cơ sở *</span><input name="business" maxlength="80" required></label>
-          <label class="ko-feld"><span>Loại hình *</span><select name="category" required><option value="">Vui lòng chọn</option><option value="Scooter rental">Cho thuê xe máy</option><option value="Dive school">Trường dạy lặn</option><option value="Surf school">Trường lướt sóng</option><option value="Barber or hair salon">Tiệm cắt tóc hoặc salon</option><option value="Accommodation host">Chủ nhà cho thuê</option><option value="Coworking">Coworking</option><option value="Café or restaurant">Quán cà phê hoặc nhà hàng</option><option value="Tour guide">Hướng dẫn viên</option><option value="Laundry">Giặt ủi</option><option value="Phone and SIM">Điện thoại và SIM</option><option value="Other">Khác</option></select></label>
-          <label class="ko-feld"><span>Thành phố và quốc gia *</span><input name="city" maxlength="80" required placeholder="Đà Nẵng, Việt Nam"></label>
-          <label class="ko-feld"><span>Liên kết Google Maps</span><input name="maps" maxlength="300" inputmode="url" placeholder="không bắt buộc"></label>
-          <label class="ko-feld"><span>Tên của bạn *</span><input name="name" maxlength="60" autocomplete="name" required></label>
-          <label class="ko-feld"><span>Ngôn ngữ bạn nói *</span><input name="languages" maxlength="80" required placeholder="Tiếng Anh, tiếng Việt"></label>
-          <label class="ko-feld"><span>Số WhatsApp *</span><input name="whatsapp" maxlength="30" autocomplete="tel" inputmode="tel" required placeholder="+84 90 123 4567"></label>
-          <label class="ko-feld"><span>Email *</span><input name="email" type="email" maxlength="120" autocomplete="email" required></label>
-        </div>
-        <label class="ko-feld"><span>Bạn cung cấp gì? 2 đến 3 câu *</span><textarea name="offer" rows="3" maxlength="400" required placeholder="Điều gì làm bạn nổi bật, và bạn có thể giúp người mới đến như thế nào?"></textarea></label>
-        <label class="ko-feld"><span>Trang web hoặc Instagram</span><input name="web" maxlength="120" placeholder="không bắt buộc"></label>
-        <div class="pa-fotos">
-          <label class="et-foto pa-foto-feld"><input type="file" name="photo_business" accept="image/*" required><span class="et-foto-leer"><b>Ảnh cơ sở của bạn *</b><small>Tối đa 10 MB</small></span><img alt="Xem trước ảnh cơ sở" hidden></label>
-          <label class="et-foto pa-foto-feld"><input type="file" name="photo_you" accept="image/*" required><span class="et-foto-leer"><b>Ảnh của bạn *</b><small>Để mọi người biết họ sẽ gặp ai. Tối đa 10 MB</small></span><img alt="Xem trước ảnh của bạn" hidden></label>
-        </div>
-        <fieldset class="et-ja">
-          <legend>Để chúng tôi được đăng thông tin của bạn</legend>
-          <label><input type="checkbox" name="ok_list" required> Tôi đồng ý để Work From Paradise hiển thị tên cơ sở, loại hình, thành phố, mô tả, ngôn ngữ, ảnh, số WhatsApp, email và liên kết của tôi trên workfromparadise.de và trên bản đồ thế giới. *</label>
-          <label><input type="checkbox" name="ok_social"> Không bắt buộc: Tôi đồng ý để Work From Paradise chia sẻ hồ sơ của tôi trên Instagram và TikTok. Tôi hiểu rằng bài đã chia sẻ không phải lúc nào cũng xóa hoàn toàn được.</label>
-          <label><input type="checkbox" name="ok_photos" required> Ảnh là của tôi hoặc tôi có quyền sử dụng, và mọi người trong ảnh đều đồng ý. *</label>
-          <label><input type="checkbox" name="ok_18" required> Tôi đủ 18 tuổi và được phép đại diện cho cơ sở này. *</label>
-          <p class="klein">Bên kiểm soát dữ liệu: MTG LLC (Work From Paradise). Chúng tôi lưu thông tin của bạn để hiển thị hồ sơ, cho đến khi bạn yêu cầu xóa. Bạn có thể yêu cầu xóa bất cứ lúc nào qua WhatsApp hoặc email info@workfromparadise.de. Việc đăng là miễn phí và bạn có thể ngừng tham gia bất cứ khi nào. Xem thêm chính sách quyền riêng tư ở cuối trang.</p>
-          <details class="pa-ds" lang="en"><summary>Privacy in short (English)</summary>
-            <p><b>Controller:</b> MTG LLC, operating Work From Paradise, info@workfromparadise.de.</p>
-            <p><b>What and why:</b> We use the details and photos you enter here to review your listing and, once approved, to show it on workfromparadise.de and our world map. We only show what you allow above.</p>
-            <p><b>Legal basis:</b> your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time by WhatsApp or email; we then remove your listing. Withdrawal does not affect what happened before.</p>
-            <p><b>Who receives it:</b> our form service Tally (Tally BV, Belgium, servers in the EU; notification emails may pass through SendGrid in the USA). If you send us your details by WhatsApp instead, WhatsApp (Meta) processes them. Posts on Instagram or TikTok only if you tick that box; content shared there cannot always be fully removed.</p>
-            <p><b>How long:</b> as long as you are listed. Entries we do not publish are deleted within 6 months.</p>
-            <p><b>Your rights:</b> access, correction, deletion, restriction, objection, data portability and complaint to a data protection authority. Full privacy policy (German): see “Datenschutz” at the bottom of this page.</p>
-          </details>
-        </fieldset>
-        <div class="et-tat"><button class="knopf" type="submit">Tham gia bản đồ</button></div>
-        <p class="ko-meldung" id="pa-meldung" role="status" aria-live="polite"></p>
-      </form>
+      <iframe class="tally-rahmen" id="pa-form-tally" data-src="https://tally.so/embed/GezMXj?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="820" frameborder="0" marginheight="0" marginwidth="0" title="Tham gia bản đồ" style="border:0;border-radius:14px;background:rgba(255,255,255,.55)"></iframe>
+<script>(function(){var f=document.currentScript.previousElementSibling,p=new URLSearchParams(location.search),z=[];["von"].forEach(function(k){var v=p.get(k);if(v&&/^[\p{L}\p{N}._\-]{2,40}$/u.test(v))z.push(k+"="+encodeURIComponent(v));});var l=document.documentElement.lang;if(l)z.push("sprache="+l);f.src=f.dataset.src+(z.length?"&"+z.join("&"):"");})();</script>
+<script async src="https://tally.so/widgets/embed.js"></script>
     </section>
 
   </div>

@@ -1761,43 +1761,9 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
       <ul class="pa-vorteile"><li><b>အခမဲ့ စာရင်းသွင်းခြင်း</b><span>လောလောဆယ် အခမဲ့ ဖြစ်သည်။ ကော်မရှင်မရှိ၊ စာချုပ်မရှိ၊ မဖြစ်မနေ လုပ်ရန် မလိုပါ။</span></li><li><b>သင့်ကို ယုံကြည်ပြီးသား ဖောက်သည်များ</b><span>သူတို့သည် ကြိုတင်ပြင်ဆင်ပြီး ကျွန်ုပ်တို့၏ အကြံပြုချက်ဖြင့် လာကြသည်။</span></li><li><b>လူများ ရှာဖွေနေသော နေရာတွင်</b><span>သင့်လုပ်ငန်း၊ သင့်မျက်နှာနှင့် သင့် WhatsApp ကို ကျွန်ုပ်တို့၏ ကမ္ဘာ့မြေပုံပေါ်တွင်။</span></li><li><b>ကျွန်ုပ်တို့နှင့်အတူ ကြီးထွားပါ</b><span>မေးမြန်းမှုများစွာ ရရှိသော မိတ်ဖက်များသည် နောက်ပိုင်းတွင် ပိုမိုမြင်သာသော ပရီမီယံ မိတ်ဖက် ဖြစ်နိုင်သည်။ အမြဲ သင့်ရွေးချယ်မှု ဖြစ်သည်။</span></li></ul>
       <p class="pa-beispiele"><span>ဆိုင်ကယ်အငှား</span><span>ရေငုပ်ကျောင်း</span><span>လှိုင်းစီးကျောင်း</span><span>ဆံပင်ညှပ်ဆိုင်</span><span>Airbnb အိမ်ရှင်</span><span>Coworking</span><span>ကော်ဖီဆိုင်</span><span>ခရီးသွားလမ်းညွှန်</span><span>အဝတ်လျှော်</span><span>ဖုန်းနှင့် ဆင်းမ်</span><span>နှင့် အခြား</span></p>
       <h3 class="pa-h3">နှစ်မိနစ်အတွင်း မြေပုံတွင် ပါဝင်ပါ</h3>
-      <form class="et-form pa-form" id="pa-form" method="post" action="#" novalidate>
-        <input type="hidden" name="sprache" value="my">
-        <div class="et-raster">
-          <label class="ko-feld"><span>လုပ်ငန်းအမည် *</span><input name="business" maxlength="80" required></label>
-          <label class="ko-feld"><span>အမျိုးအစား *</span><select name="category" required><option value="">ရွေးချယ်ပါ</option><option value="Scooter rental">ဆိုင်ကယ်အငှား</option><option value="Dive school">ရေငုပ်ကျောင်း</option><option value="Surf school">လှိုင်းစီးကျောင်း</option><option value="Barber or hair salon">ဆံပင်ညှပ်ဆိုင် သို့မဟုတ် အလှပြင်ဆိုင်</option><option value="Accommodation host">တည်းခိုရာ အိမ်ရှင်</option><option value="Coworking">Coworking</option><option value="Café or restaurant">ကော်ဖီဆိုင် သို့မဟုတ် စားသောက်ဆိုင်</option><option value="Tour guide">ခရီးသွားလမ်းညွှန်</option><option value="Laundry">အဝတ်လျှော်</option><option value="Phone and SIM">ဖုန်းနှင့် ဆင်းမ်</option><option value="Other">အခြား</option></select></label>
-          <label class="ko-feld"><span>မြို့နှင့် နိုင်ငံ *</span><input name="city" maxlength="80" required placeholder="ရန်ကုန်၊ မြန်မာ"></label>
-          <label class="ko-feld"><span>Google Maps လင့်ခ်</span><input name="maps" maxlength="300" inputmode="url" placeholder="ရွေးချယ်နိုင်သည်"></label>
-          <label class="ko-feld"><span>သင့်အမည် *</span><input name="name" maxlength="60" autocomplete="name" required></label>
-          <label class="ko-feld"><span>သင်ပြောသော ဘာသာစကားများ *</span><input name="languages" maxlength="80" required placeholder="အင်္ဂလိပ်၊ မြန်မာ"></label>
-          <label class="ko-feld"><span>WhatsApp နံပါတ် *</span><input name="whatsapp" maxlength="30" autocomplete="tel" inputmode="tel" required placeholder="+95 9 123 456 789"></label>
-          <label class="ko-feld"><span>အီးမေးလ် *</span><input name="email" type="email" maxlength="120" autocomplete="email" required></label>
-        </div>
-        <label class="ko-feld"><span>သင် ဘာတွေ ပေးဆောင်သလဲ? ၂ မှ ၃ ကြောင်း *</span><textarea name="offer" rows="3" maxlength="400" required placeholder="သင့်ကို ဘာက ကောင်းစေသလဲ၊ အသစ်ရောက်လာသူများကို ဘယ်လို ကူညီနိုင်သလဲ?"></textarea></label>
-        <label class="ko-feld"><span>ဝက်ဘ်ဆိုက် သို့မဟုတ် Instagram</span><input name="web" maxlength="120" placeholder="ရွေးချယ်နိုင်သည်"></label>
-        <div class="pa-fotos">
-          <label class="et-foto pa-foto-feld"><input type="file" name="photo_business" accept="image/*" required><span class="et-foto-leer"><b>သင့်လုပ်ငန်း ဓာတ်ပုံ *</b><small>အများဆုံး 10 MB</small></span><img alt="လုပ်ငန်း ဓာတ်ပုံ အစမ်းကြည့်" hidden></label>
-          <label class="et-foto pa-foto-feld"><input type="file" name="photo_you" accept="image/*" required><span class="et-foto-leer"><b>သင့် ဓာတ်ပုံ *</b><small>လူများ မည်သူနှင့် တွေ့မည်ကို သိစေရန်။ အများဆုံး 10 MB</small></span><img alt="သင့် ဓာတ်ပုံ အစမ်းကြည့်" hidden></label>
-        </div>
-        <fieldset class="et-ja">
-          <legend>ကျွန်ုပ်တို့ သင့်ကို စာရင်းသွင်းနိုင်ရန်</legend>
-          <label><input type="checkbox" name="ok_list" required> Work From Paradise အား ကျွန်ုပ်၏ လုပ်ငန်းအမည်၊ အမျိုးအစား၊ မြို့၊ ဖော်ပြချက်၊ ဘာသာစကား၊ ဓာတ်ပုံ၊ WhatsApp နံပါတ်၊ အီးမေးလ်နှင့် လင့်ခ်များကို workfromparadise.de နှင့် ၎င်း၏ ကမ္ဘာ့မြေပုံပေါ်တွင် ပြသခွင့် ပြုပါသည်။ *</label>
-          <label><input type="checkbox" name="ok_social"> ရွေးချယ်နိုင်သည် - ကျွန်ုပ်၏ စာရင်းကို သင်တို့၏ Instagram နှင့် TikTok တွင်လည်း မျှဝေနိုင်သည်။ မျှဝေပြီးသော ပို့စ်များကို အမြဲတမ်း အပြည့်အဝ ဖျက်၍ မရနိုင်ကြောင်း နားလည်ပါသည်။</label>
-          <label><input type="checkbox" name="ok_photos" required> ဓာတ်ပုံများသည် ကျွန်ုပ်ပိုင် သို့မဟုတ် အသုံးပြုခွင့်ရှိပြီး ဓာတ်ပုံထဲရှိ လူအားလုံး သဘောတူကြသည်။ *</label>
-          <label><input type="checkbox" name="ok_18" required> ကျွန်ုပ်သည် အနည်းဆုံး အသက် ၁၈ နှစ် ပြည့်ပြီး ဤလုပ်ငန်းကို ကိုယ်စားပြုခွင့် ရှိသည်။ *</label>
-          <p class="klein">ဒေတာ ထိန်းချုပ်သူ - MTG LLC (Work From Paradise)။ သင် ဖျက်ရန် တောင်းဆိုသည်အထိ စာရင်းပြသရန် သင့်အချက်အလက်များကို သိမ်းဆည်းထားပါသည်။ WhatsApp သို့မဟုတ် info@workfromparadise.de သို့ အီးမေးလ်ဖြင့် အချိန်မရွေး ဖျက်ခိုင်းနိုင်သည်။ စာရင်းသွင်းခြင်းသည် အခမဲ့ဖြစ်ပြီး အချိန်မရွေး ထွက်နိုင်သည်။ ဤစာမျက်နှာ အောက်ခြေရှိ ကိုယ်ရေးကိုယ်တာ မူဝါဒတွင် ပိုမိုဖတ်ရှုပါ။</p>
-          <details class="pa-ds" lang="en"><summary>Privacy in short (English)</summary>
-            <p><b>Controller:</b> MTG LLC, operating Work From Paradise, info@workfromparadise.de.</p>
-            <p><b>What and why:</b> We use the details and photos you enter here to review your listing and, once approved, to show it on workfromparadise.de and our world map. We only show what you allow above.</p>
-            <p><b>Legal basis:</b> your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time by WhatsApp or email; we then remove your listing. Withdrawal does not affect what happened before.</p>
-            <p><b>Who receives it:</b> our form service Tally (Tally BV, Belgium, servers in the EU; notification emails may pass through SendGrid in the USA). If you send us your details by WhatsApp instead, WhatsApp (Meta) processes them. Posts on Instagram or TikTok only if you tick that box; content shared there cannot always be fully removed.</p>
-            <p><b>How long:</b> as long as you are listed. Entries we do not publish are deleted within 6 months.</p>
-            <p><b>Your rights:</b> access, correction, deletion, restriction, objection, data portability and complaint to a data protection authority. Full privacy policy (German): see “Datenschutz” at the bottom of this page.</p>
-          </details>
-        </fieldset>
-        <div class="et-tat"><button class="knopf" type="submit">မြေပုံတွင် ပါဝင်မည်</button></div>
-        <p class="ko-meldung" id="pa-meldung" role="status" aria-live="polite"></p>
-      </form>
+      <iframe class="tally-rahmen" id="pa-form-tally" data-src="https://tally.so/embed/GezMXj?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="820" frameborder="0" marginheight="0" marginwidth="0" title="မြေပုံတွင် ပါဝင်မည်" style="border:0;border-radius:14px;background:rgba(255,255,255,.55)"></iframe>
+<script>(function(){var f=document.currentScript.previousElementSibling,p=new URLSearchParams(location.search),z=[];["von"].forEach(function(k){var v=p.get(k);if(v&&/^[\p{L}\p{N}._\-]{2,40}$/u.test(v))z.push(k+"="+encodeURIComponent(v));});var l=document.documentElement.lang;if(l)z.push("sprache="+l);f.src=f.dataset.src+(z.length?"&"+z.join("&"):"");})();</script>
+<script async src="https://tally.so/widgets/embed.js"></script>
     </section>
 
   </div>
