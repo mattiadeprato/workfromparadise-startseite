@@ -43,7 +43,7 @@ if (wfpSeite && wfpSeite !== "start") return;   // live: Heldfoto und Intro nur 
 var h = location.hash.replace(/^#/, "");
 if (h !== "" && h !== "start" && h !== "inhalt" && h !== "erstgespraech") return;
 document.documentElement.classList.add("held-wartet");
-[["(max-aspect-ratio: 5/4)", "bilder/hero-hoch-720.avif 720w, bilder/hero-hoch-1080.avif 1080w, bilder/hero-hoch-1440.avif 1440w"], ["not all and (max-aspect-ratio: 5/4)", "bilder/hero-quer-1600.avif 1600w, bilder/hero-quer-2400.avif 2400w, bilder/hero-quer-3200.avif 3200w"]].forEach(function(q){
+[["(max-aspect-ratio: 5/4)", "bilder/hero-handy-720.avif 720w, bilder/hero-handy-1080.avif 1080w, bilder/hero-handy-1440.avif 1440w"], ["not all and (max-aspect-ratio: 5/4)", "bilder/hero-quer-1600.avif 1600w, bilder/hero-quer-2400.avif 2400w, bilder/hero-quer-3200.avif 3200w"]].forEach(function(q){
 var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.type = "image/avif"; l.media = q[0];
 l.setAttribute("imagesrcset", q[1]); l.setAttribute("imagesizes", q[0].indexOf("not") === 0 ? "100vw" : "95vw"); l.setAttribute("fetchpriority", "high");
 document.head.appendChild(l);
@@ -52,7 +52,7 @@ try {
 var verb = navigator.connection || {};
 if ((!nav || nav.type === "navigate") && localStorage.getItem("wfp-ruhig") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches
 && !verb.saveData && !/(^|-)2g$|^3g$/.test(verb.effectiveType || "") && !(document.referrer && document.referrer.indexOf(location.origin + "/") === 0)
-&& matchMedia("(min-width: 768px)").matches) {   // Tempo 26.11.2026: am Handy kein Intro-Film (gemessen 46 → 78 von 100), dort steht sofort das Startbild
+&& matchMedia("(min-width: 768px)").matches && !matchMedia("(max-aspect-ratio: 5/4)").matches) {   // Tempo 26.11.2026: am Handy kein Intro-Film (gemessen 46 → 78 von 100), dort steht sofort das Startbild
 document.documentElement.classList.add("intro");
 setTimeout(function(){ var h = document.documentElement; if (!h.classList.contains("intro-los")) h.classList.remove("intro"); }, 4000);
 [["(max-aspect-ratio: 5/4)", "bilder/intro-zu-hoch-720.webp"], ["not all and (max-aspect-ratio: 5/4)", "bilder/intro-zu-quer-1600.webp"]].forEach(function(q){
@@ -61,7 +61,7 @@ document.head.appendChild(l);
 });
 }
 } catch (e) {}
-[["(max-aspect-ratio: 5/4)", "bilder/hero-hoch-weich-360.webp"], ["not all and (max-aspect-ratio: 5/4)", "bilder/hero-quer-weich-640.webp"]].forEach(function(q){
+[["(max-aspect-ratio: 5/4)", "bilder/hero-handy-weich-360.webp"], ["not all and (max-aspect-ratio: 5/4)", "bilder/hero-quer-weich-640.webp"]].forEach(function(q){
 var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = q[1]; l.media = q[0]; l.setAttribute("fetchpriority", "high");
 document.head.appendChild(l);
 });
@@ -319,13 +319,13 @@ html:not(.js) .buehne-hg{background:center/cover no-repeat url("../bilder/strand
 @media (max-aspect-ratio:5/4){html:not(.js) .buehne-hg{background:center/cover no-repeat url("../bilder/strand-weich-hoch-540.webp"), var(--papier)}}
 .held{position:relative}
 .held-flaeche{position:relative;overflow:hidden;height:max(560px, min(92svh, 920px));background:0% 55% / cover no-repeat url("../bilder/hero-quer-weich-640.webp"), var(--papier)}
-@media (max-aspect-ratio:5/4){.held-flaeche{background:50% 62% / cover no-repeat url("../bilder/hero-hoch-weich-360.webp"), var(--papier)}}
+@media (max-aspect-ratio:5/4){.held-flaeche{background:50% var(--hoch-y, 45%) / cover no-repeat url("../bilder/hero-handy-weich-360.webp"), var(--papier)}}
 html.held-wartet .schirm-licht{opacity:0}
 .held-bild{position:absolute;inset:0;transform-origin:0 0}
 .held-bild picture{position:absolute;inset:0}
 .held-bild img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 #held-weich{opacity:0}
-@media (max-aspect-ratio:5/4){.held-bild img{object-position:50% 62%}}
+@media (max-aspect-ratio:5/4){.held-bild img{object-position:50% var(--hoch-y, 45%)}}
 .schirm-licht{position:absolute;container-type:inline-size;background:linear-gradient(160deg, rgba(255,255,255,.35) 0, rgba(255,255,255,0) 38%), center/cover no-repeat url("../bilder/strand-weich-960.webp"), var(--papier);transition:opacity 380ms var(--ease-out) 60ms}
 @media (max-aspect-ratio:5/4){.schirm-licht{background:linear-gradient(160deg, rgba(255,255,255,.35) 0, rgba(255,255,255,0) 38%), center/cover no-repeat url("../bilder/strand-weich-hoch-540.webp"), var(--papier)}}
 .schirm-licht::after{content:"Work From Paradise";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:italic 800 7.5cqi/1 var(--schrift);letter-spacing:-.01em;color:var(--tinte);opacity:var(--wort-o, 1);white-space:nowrap}
@@ -334,7 +334,7 @@ html.lader-an .schirm-licht{opacity:0}
 .held-zu,.held-film{display:none}
 html.intro .held-zu,html.intro .held-film{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .held-film{object-fit:cover;object-position:50% 55%}
-@media (max-aspect-ratio:5/4){.held-film{object-position:50% 62%}}
+@media (max-aspect-ratio:5/4){.held-film{object-position:50% 45%}}
 html.intro .held-film{opacity:0}
 html.intro.film-laeuft .held-film{opacity:1}
 html.intro.intro-aus .held-zu,html.intro.intro-aus .held-film{opacity:0;transition:opacity 520ms var(--ease-out)}
@@ -343,6 +343,12 @@ html.intro:not(.intro-aus) .schirm-licht,html.intro:not(.intro-aus) .desk-halt >
 html.intro.intro-aus:not(.intro-schnell) .schirm-licht,html.intro.intro-aus:not(.intro-schnell) .desk-halt > *{animation:schirm-auf 2000ms cubic-bezier(.16,1,.3,1) 240ms both;transform-origin:50% 100%}
 @keyframes schirm-auf{0%{opacity:0;transform:perspective(1100px) rotateX(-70deg)}40%{opacity:1}100%{opacity:1;transform:none}}
 .schirm-licht.klappt-auf{animation:schirm-auf 2000ms cubic-bezier(.16,1,.3,1) both;transform-origin:50% 100%}
+@media (max-aspect-ratio:5/4){
+.schirm-licht.klappt-auf{animation:schirm-an 1100ms cubic-bezier(.16,1,.3,1) both}
+.schirm-licht::before{content:"";position:absolute;left:50%;top:36%;width:24cqi;aspect-ratio:1;transform:translate(-50%,-50%);background:var(--marke-bild) center/contain no-repeat;opacity:var(--wort-o, 1);pointer-events:none}
+.schirm-licht::after{content:"Work From\A Paradise";white-space:pre;top:58%;font-size:15cqi;line-height:1.02}
+}
+@keyframes schirm-an{0%{opacity:0;filter:brightness(1.8)}35%{opacity:1}100%{opacity:1;filter:none}}
 .held-schleier{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, rgba(251,243,230,.56) 0, rgba(251,243,230,.5) calc(var(--spalte-ende) - 90px), rgba(251,243,230,0) calc(var(--spalte-ende) + 40px))}
 .ki-marke{position:absolute;z-index:2;right:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.6875rem;font-weight:500;line-height:1.2;letter-spacing:.03em;color:var(--leise);background:var(--papier);padding:6px 3px;pointer-events:none}
 .held-text{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:calc(var(--kopf) + clamp(24px,5vh,56px)) 0 calc(44px + clamp(40px,10vh,110px))}
@@ -367,7 +373,16 @@ ol li::marker{font-variant-numeric:normal}
 .fuer-wen-titel{font-weight:700;color:var(--tinte);margin-right:2px}
 .fuer-wen a{padding:5px 11px;border-radius:999px;background:var(--glas-ton);border:1px solid rgba(29,58,49,.18);color:var(--tinte);text-decoration:none;white-space:nowrap}
 .fuer-wen a:hover,.fuer-wen a:focus-visible{background:var(--glas-ton-dicht);border-color:var(--tinte)}
-.held.eng .held-oben .vorspann,.held.enger .preiszeile{display:none}
+@media (max-aspect-ratio:5/4) and (max-width:700px){
+.fuer-wen{gap:6px 4px;font-size:.8125rem}
+.fuer-wen a{padding:5px 7px}
+.fuer-wen-titel{margin-right:0}
+}
+.held.eng .held-oben .vorspann,.held.enger .preiszeile,.held.engster .fuer-wen{display:none}
+.held.engst .fuer-wen{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-right:calc(-1 * var(--rand, 16px));padding-right:var(--rand, 16px);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.held.engst .fuer-wen::-webkit-scrollbar{display:none}
+.held.winzig .held-oben{zoom:.88}
+.held.engst .fuer-wen > *{flex:none}
 @media (min-aspect-ratio:5/4) and (max-height:720px){
 .blickfang{font-size:clamp(2rem, min(12.5cqi, 6vh), 4.25rem)}
 #start h1{margin-top:12px}
@@ -406,7 +421,7 @@ ol li::marker{font-variant-numeric:normal}
 .buehne-recht a{font-size:.8125rem;text-shadow:0 0 10px rgba(251,243,230,.95),0 0 2px rgba(251,243,230,.9)}
 .desktop{position:relative;overflow:clip;padding:clamp(48px,7vw,96px) 0}
 .desk-innen{position:relative;width:min(1180px,100% - 2*var(--rand));margin-inline:auto;transition:opacity 480ms var(--ease-out) 150ms}
-.schirm-grund{position:absolute;left:0;right:0;top:0;height:100lvh;pointer-events:none}
+.schirm-grund{position:absolute;left:0;right:0;top:0;height:100lvh;pointer-events:none;transform-origin:50% 50%}
 .schirm-grund picture{display:block;height:100%}
 .schirm-grund img{width:100%;height:100%;object-fit:cover;object-position:var(--pos, 50% 50%)}
 html:not(.zoom) .schirm-grund{display:none}
@@ -484,7 +499,7 @@ html.zoom .held-weg{height:var(--fahrt-strecke)}
 html.zoom .held{position:sticky;top:0;height:100svh;height:100lvh;overflow:hidden}
 html.zoom .held-flaeche{position:absolute;inset:0;height:auto}
 html.zoom .held-bild{will-change:transform}
-html.zoom #held-weich,html.zoom .held-schleier,html.zoom .schirm-licht::after{will-change:opacity}
+html.zoom #held-weich,html.zoom .held-schleier,html.zoom .schirm-licht::before,html.zoom .schirm-licht::after{will-change:opacity}
 html.zoom .held-text{will-change:opacity,transform}
 html.zoom .desktop{position:absolute;inset:0;z-index:4;padding:calc(var(--kopf) + clamp(10px,2.2vh,32px)) 0 calc(52px + env(safe-area-inset-bottom));transform-origin:0 0;opacity:0;pointer-events:none;overflow:hidden;display:flex;align-items:flex-start}
 html.zoom .desktop.bereit{pointer-events:auto}
@@ -553,6 +568,7 @@ html.zoom .posten-satz{font-size:.86rem;line-height:1.38}
 #koffer-titel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .koffer-unter{margin:-6px 0 6px;font-weight:600;font-size:.92rem;line-height:1.35;color:var(--tinte)}
 .posten-koffer{background:rgba(255,255,255,.42);border-radius:10px;padding-inline:8px;margin-inline:-8px}
+.planer .posten.posten-koffer{padding-inline:8px}
 .posten-koffer .schild{display:inline-flex;gap:.35em;white-space:nowrap}
 .posten-koffer .posten-titel{color:var(--tinte)}
 @media (max-width:860px){
@@ -651,7 +667,7 @@ html.zoom .desktop:not(.fahrt),html.zoom .desktop:not(.fahrt) .desk-halt{will-ch
 .ko-feld input,.ko-feld textarea{width:100%;padding:12px 14px;border:0;border-radius:12px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1.5px rgba(29,58,49,.18);color:var(--tinte);font:400 max(16px,1rem)/1.4 var(--schrift);resize:vertical}
 .ko-feld input:focus-visible,.ko-feld textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--tinte),0 0 0 4px rgba(174,61,25,.18)}
 .ko-tat{display:flex;flex-wrap:wrap;gap:10px}
-.ko-tat .fk-wa{background:#1FA855;color:#fff;box-shadow:none}
+.ko-tat .knopf.fk-wa,.ko-tat .knopf.fk-wa:hover{background:#15803D;color:#fff;box-shadow:none}
 .ko-meldung{min-height:1.4em;font-weight:600;font-size:.92rem}
 .ko-meldung.fehler{color:var(--koralle-glas)}
 .ko-meldung.ok{color:var(--stempel-gruen)}
@@ -749,6 +765,7 @@ html.js .streifen:not(.aktiv) .weg-stempel{opacity:0}
 }
 .stufen-abschnitt{position:relative;padding-block:clamp(26px,3.6vw,52px);overflow-x:clip}
 .stufen-abschnitt.kleben{padding-bottom:clamp(8px,1vw,16px)}
+.stufen-abschnitt.kleben{overflow-x:visible}
 .stufen-abschnitt.kleben .pass-raster{position:sticky;top:var(--pass-oben, 80px);margin-bottom:clamp(20px,2.5vw,36px)}
 .stufen-abschnitt.kleben::after{content:"";display:block;height:var(--pass-kleben, 0px)}
 .pass-raster{display:grid;gap:clamp(24px,3.5vw,48px);align-items:center;width:min(1180px, 100% - 2*var(--rand));margin-inline:auto}
@@ -851,7 +868,7 @@ html:not(.js) .stufen-abschnitt{background:center/cover no-repeat url("../bilder
 .abzug figcaption{min-height:44px;padding:6px 0 8px;font-size:.8125rem;white-space:nowrap}
 .abzug figcaption .code{font-size:.66rem;min-width:3.1em}
 }
-.arbeitstag.zug{height:var(--tag-strecke);padding:0}
+.arbeitstag.zug{height:var(--tag-strecke);padding:0;overflow:visible}
 .arbeitstag.zug .tag-buehne{position:sticky;top:0;width:auto;height:100svh;overflow:clip;display:grid;grid-template-columns:max(var(--rand), (100% - 1180px) / 2) minmax(0, calc(min(1180px, 100% - 2 * var(--rand)) * .4)) minmax(0, 1fr) max(var(--rand), (100% - 1180px) / 2);grid-template-rows:minmax(0, 1fr);padding-top:var(--kopf)}
 .arbeitstag.zug .tag-text{grid-column:2;grid-row:1;align-self:center;max-width:none;padding-block:24px}
 .arbeitstag.zug .tag-tat{flex-direction:column;align-items:flex-start}
@@ -1178,6 +1195,87 @@ html.js .aufklapper-knopf[aria-expanded="false"] + .aufklapper-bereich .aufklapp
 .lars-motto{margin:4px 0 10px;font-size:clamp(1.05rem,1.8vw,1.3rem);font-weight:600;line-height:1.3;color:var(--tinte)}
 .lars-motto span{display:inline-block;margin-left:6px;font-size:.9rem;font-weight:400;color:var(--leise)}
 .mattia-titel{margin:clamp(22px,3vw,34px) 0 8px;font-size:clamp(1.2rem,1rem + .8vw,1.6rem);line-height:1.25;color:var(--tinte)}
+.mattia-start{position:relative;padding-block:clamp(20px,3vw,48px) clamp(36px,5vw,72px)}
+.mattia-start-blatt{width:min(1180px, 100% - 2*var(--rand));margin-inline:auto}
+.mattia-start-blatt h2{font-size:clamp(1.5rem,1.15rem + 1.1vw,2.125rem);margin-bottom:12px}
+.mattia-start-blatt > p{max-width:68ch}
+.mattia-start-blatt .knopf{margin:6px 0 12px}
+.partner-leiste{position:relative;padding-block:clamp(12px,2vw,28px)}
+.partner-blatt{width:min(1180px, 100% - 2*var(--rand));margin-inline:auto;text-align:center}
+.partner-blatt .etikett{margin:0 0 6px;color:var(--leise)}
+.partner-blatt h2{font-size:clamp(1.25rem,1.05rem + .7vw,1.625rem);margin:0 0 18px}
+.partner-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px clamp(28px,4vw,56px)}
+.partner-logo{display:block;height:var(--h,28px);aspect-ratio:var(--v);background:var(--tinte);opacity:.82;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.pl-care{--v:284/86;--h:30px;--m:url("../bilder/partner-care-concept.png")}
+.pl-genki{--v:80/32;--h:34px;--m:url("../bilder/partner-genki.svg")}
+.pl-safetywing{--v:120/24;--h:22px;--m:url("../bilder/partner-safetywing.svg")}
+.pl-hansemerkur{--v:56.7/26.2;--h:42px;--m:url("../bilder/partner-hansemerkur.svg")}
+.pl-grenzenlos{--v:4545/1034;--h:26px;--m:url("../bilder/partner-grenzenlos-sicher.svg")}
+.pl-himalayas{--v:213/32;--h:20px;--m:url("../bilder/partner-himalayas.svg")}
+.partner-fuss{margin:18px auto 0;max-width:60ch;font-size:.875rem;color:var(--leise)}
+.vers-team{position:relative;margin:22px 0 6px;padding:clamp(20px,3vw,34px);border:2px solid var(--koralle);outline:1px solid var(--koralle);outline-offset:5px;border-radius:18px;background:rgba(var(--glas-basis),.55)}
+.vers-stempel{position:absolute;top:-17px;right:clamp(14px,3vw,30px);margin:0;padding:6px 12px;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:-5px;border-radius:6px;background:var(--schild);color:var(--koralle);font-weight:800;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;rotate:-5deg;white-space:nowrap}
+.vers-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-right:clamp(0px,14vw,180px)}
+.vers-kopf .partner-logo{--h:40px;opacity:1}
+.vers-kopf .etikett{margin:0;color:var(--koralle)}
+.vers-team h3{margin:14px 0 4px;font-size:clamp(1.25rem,1.05rem + .6vw,1.5rem)}
+.vers-satz{margin:0 0 16px;max-width:62ch}
+.vers-zahlen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vers-zahlen li{padding:12px 14px;border-radius:12px;background:rgba(var(--glas-basis),.7);box-shadow:inset 0 0 0 1px var(--linie)}
+.vers-zahlen b{display:block;font-size:clamp(1.5rem,1.1rem + 1.2vw,2.125rem);line-height:1.05;letter-spacing:-.02em;color:var(--tinte)}
+.vers-zahlen span{display:block;margin-top:4px;font-size:.875rem;line-height:1.35;color:var(--leise)}
+.vers-haken{list-style:none;margin:16px 0 4px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}
+.vers-haken li{position:relative;padding:4px 0 4px 26px}
+.vers-haken li::before{content:"";position:absolute;left:2px;top:.6em;width:12px;height:7px;border-left:2.5px solid var(--stempel-gruen);border-bottom:2.5px solid var(--stempel-gruen);rotate:-45deg}
+.vers-team .mehr-lesen{margin-top:10px}
+.vers-los{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
+.vers-los small{color:var(--leise);font-size:.875rem}
+.vers-netz-titel{margin:30px 0 12px;font-size:1.0625rem}
+.vers-netz{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vers-netz li{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--linie)}
+.vers-netz .partner-logo{--h:24px;margin-bottom:8px;align-self:flex-start}
+.vers-partner > .klein{margin-top:18px}
+.vers-netz .pl-hansemerkur{--h:34px}
+.vers-netz .pl-genki{--h:28px}
+.vers-netz b{font-size:.9375rem}
+.vers-netz span:not(.partner-logo){font-size:.875rem;line-height:1.4;color:var(--leise)}
+.vers-netz b,.vers-netz span{hyphens:auto;overflow-wrap:break-word}
+.vers-netz .vers-zu{position:relative;padding-left:22px;font-weight:600;color:var(--tinte)}
+.vers-netz .vers-zu::before{content:"";position:absolute;left:0;top:.2em;width:14px;height:14px;background:var(--koralle);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:899px){.vers-zahlen,.vers-netz{grid-template-columns:repeat(2,minmax(0,1fr))}.vers-haken{grid-template-columns:1fr}.vers-kopf{padding-right:0;padding-top:8px}}
+.gesperrt-zeile{margin:clamp(24px,3vw,40px) 0 0}
+.gesperrt-zeile a{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,2.5vw,26px);border-radius:18px;border:1.5px dashed var(--koralle);background:rgba(var(--glas-basis),.72);color:var(--tinte);text-decoration:none;transition:background var(--t-hover) ease}
+.gesperrt-zeile a::before{content:"";flex:none;width:18px;height:18px;background:var(--koralle);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.gesperrt-zeile b{font-weight:600;line-height:1.35}
+.gesperrt-zeile span{margin-left:auto;flex:none;font-size:.875rem;font-weight:700;color:var(--koralle);white-space:nowrap}
+.gesperrt-zeile a:hover{background:rgba(var(--glas-basis),.92)}
+@media (max-width:559px){.gesperrt-zeile a{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px 12px}.gesperrt-zeile a::before{align-self:start;margin-top:2px}.gesperrt-zeile span{grid-column:2;margin-left:0}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.vers-stempel{animation:vers-stempel linear both;animation-timeline:view();animation-range:entry 20% cover 35%}}}
+@keyframes vers-stempel{from{opacity:0;scale:1.8;rotate:-16deg}70%{opacity:1;scale:.94}to{opacity:1;scale:1;rotate:-5deg}}
+.mattia-start-blatt.mattia-fehler{margin-top:clamp(16px,2vw,24px)}
+.mattia-start-blatt p + p{margin-top:10px}
+.fehler-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center}
+.fehler-bild{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(29,58,49,.5)}
+.fehler-bild img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.fehler-dach{margin:0 0 6px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--koralle,#e8674f)}
+.mattia-start-blatt .fehler-vorspann{max-width:none;margin:0 0 18px;font-size:clamp(1.05rem,1rem + .3vw,1.2rem);line-height:1.45}
+.brief p{margin:0 0 12px;font-size:clamp(1.05rem,1rem + .35vw,1.25rem);line-height:1.55;color:var(--tinte);max-width:40ch}
+.brief-gruss{margin:4px 0 22px;font-size:1.6rem;font-weight:700;font-style:italic;color:var(--koralle,#e8674f)}
+.brief-gruss span{display:block;font-size:.85rem;font-style:normal;font-weight:400;color:var(--leise)}
+.fehler-liste{list-style:none;counter-reset:fehler;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fehler-liste li{counter-increment:fehler;position:relative;padding:14px 14px 14px 56px;border-radius:12px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--linie)}
+.fehler-liste li::before{content:"0" counter(fehler);position:absolute;left:14px;top:13px;font-size:1.45rem;font-weight:800;line-height:1;color:var(--koralle,#e8674f)}
+.fehler-liste b{display:block;font-size:1.05rem;line-height:1.2;color:var(--tinte)}
+.fehler-liste span{display:block;margin-top:4px;font-size:.92rem;line-height:1.4;color:var(--leise)}
+.mattia-start-blatt.mattia-community{margin-top:clamp(16px,2vw,24px)}
+.community-bild{margin:0 0 clamp(18px,2.4vw,28px);border-radius:14px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(29,58,49,.5)}
+.community-bild img{display:block;width:100%;height:auto;aspect-ratio:1024/560;object-fit:cover}
+.community-liste{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.community-liste li{padding:14px;border-radius:12px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--linie);border-top:3px solid var(--koralle,#e8674f)}
+.community-liste b{display:block;font-size:1.05rem;line-height:1.2;color:var(--tinte)}
+.community-liste span{display:block;margin-top:4px;font-size:.92rem;line-height:1.4;color:var(--leise)}
+@media (max-width:899px){.community-liste{grid-template-columns:minmax(0,1fr)}.community-bild img{aspect-ratio:4/3}}
+@media (max-width:899px){.fehler-raster{grid-template-columns:minmax(0,1fr)}.fehler-bild{max-width:420px}.fehler-liste{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:899px){.lars-wand{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lars-wand li.gross{grid-column:span 3}.lars-wand span{font-size:.66rem;padding:1px 7px}}
 .au-bilder .au-paar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .au-bilder .au-paar img{aspect-ratio:4/5;object-fit:cover}
@@ -1621,8 +1719,8 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
 .arbeitgeber-blatt h2{margin-bottom:14px}
 .arbeitgeber-blatt .hero-knoepfe{margin:22px 0 16px}</style>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href]"},{"not":{"selector_matches":"a[href^='#'], a[href^='mailto:'], a[href^='http'], a[href='./'], a[href='../'], a[href='/'], a[target], a[download]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"selector_matches":"a[href='./'], a[href='../'], a[href='/']"},"eagerness":"moderate"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://workfromparadise.de/#organisation","name":"Work From Paradise","url":"https://workfromparadise.de/","alternateName":["WorkFromParadise","Work from Paradise","workfromparadise.de"],"email":"info@workfromparadise.de","parentOrganization":{"@type":"Organization","name":"MTG LLC","address":{"@type":"PostalAddress","addressRegion":"New Mexico","addressCountry":"US"}},"areaServed":[{"@type":"Country","name":"Thailand"},{"@type":"Country","name":"Vietnam"},{"@type":"Country","name":"Indonesien"},{"@type":"Country","name":"Malaysia"},{"@type":"Country","name":"Philippinen"},{"@type":"Country","name":"Singapur"},{"@type":"Country","name":"Australien"}],"knowsLanguage":["de","en"],"founder":{"@type":"Person","name":"Mattia de Prato"},"logo":{"@type":"ImageObject","url":"https://workfromparadise.de/bilder/marke-interim-176.webp","width":176,"height":176},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"info@workfromparadise.de","availableLanguage":["de","en"]},"knowsAbout":["Auswandern nach Thailand","Auswandern nach Bali","Auswandern auf die Philippinen","Auswandern nach Malaysia","Auswandern nach Vietnam","Work and Travel Australien","DTV-Visum","Rentnervisum","Remote-Arbeit","Digitale Nomaden"],"sameAs":["https://www.youtube.com/@workfromparadise_de","https://www.instagram.com/workfromparadise.de/","https://www.facebook.com/profile.php?id=61597472423833","https://www.trustpilot.com/review/workfromparadise.de"]},{"@type":"WebSite","@id":"https://workfromparadise.de/#website","url":"https://workfromparadise.de/","name":"Work From Paradise","inLanguage":"de-DE","alternateName":["WorkFromParadise","Work from Paradise","workfromparadise.de"],"publisher":{"@id":"https://workfromparadise.de/#organisation"}},{"@type":"WebPage","@id":"https://workfromparadise.de/laender/#webseite","url":"https://workfromparadise.de/laender/","name":"Auswandern wohin? Sechs Länder für Deutsche im Vergleich","description":"Auswandern, aber wohin? Thailand, Malaysia, Bali, Vietnam, Philippinen, Australien: je Land der Weg für länger, mit Dauer und amtlicher Quelle.","inLanguage":"de-DE","isPartOf":{"@id":"https://workfromparadise.de/#website"},"about":{"@id":"https://workfromparadise.de/#organisation"},"dateModified":"2026-12-07","breadcrumb":{"@id":"https://workfromparadise.de/laender/#brotkrumen"}},{"@type":"BreadcrumbList","@id":"https://workfromparadise.de/laender/#brotkrumen","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://workfromparadise.de/"},{"@type":"ListItem","position":2,"name":"Länder","item":"https://workfromparadise.de/laender/"}]},{"@type":"FAQPage","@id":"https://workfromparadise.de/laender/#fragen","url":"https://workfromparadise.de/laender/","inLanguage":"de-DE","isPartOf":{"@id":"https://workfromparadise.de/#website"},"mainEntity":[{"@type":"Question","name":"Auswandern nach Asien: wohin?","acceptedAnswer":{"@type":"Answer","text":"Das hängt davon ab, womit du Geld verdienst und wie lange du bleiben willst. Mit Remote-Einkommen haben Malaysia, Thailand und Bali eigene Aufenthaltswege. Wer von Erspartem lebt, kann auf den Philippinen als Tourist Verlängerungen beantragen. Die Einwanderungsbehörde nennt insgesamt höchstens 36 Monate und entscheidet jedes Mal neu. Vietnam eignet sich für bis zu 90 Tage."}},{"@type":"Question","name":"Auswandern nach Asien: Was muss ich vorher klären?","acceptedAnswer":{"@type":"Answer","text":"Zuerst dein Aufenthaltsrecht: Die Zeit ohne Visum reicht je nach Land von 30 Tagen bis 3 Monate und ist für Urlaub gedacht. Dann Einkommen, Krankenversicherung und die Frage, ob du dich in Deutschland abmeldest. Über jedes Visum entscheidet die Behörde des Landes, nicht wir."}},{"@type":"Question","name":"Auswandern: Bali oder Thailand?","acceptedAnswer":{"@type":"Answer","text":"Thailand fragt nach Guthaben, Bali nach Einkommen. Für Thailands DTV weist du 500.000 Baht nach und bleibst bis zu 180 Tage je Einreise. Balis Remote-Visum E33G verlangt einen Arbeitsvertrag mit einer Firma im Ausland und mindestens 60.000 US-Dollar im Jahr. Als Tourist bleibst du auf Bali mit dem Visum C1 zuerst 60 Tage. Mit Verlängerungen sind höchstens 180 möglich, sicher sind sie nicht."}},{"@type":"Question","name":"Auswandern: Vietnam oder Thailand?","acceptedAnswer":{"@type":"Answer","text":"Für länger eher Thailand: Das DTV gilt fünf Jahre und ist ausdrücklich auch für Remote-Arbeitende gedacht. In Vietnam bleibst du ohne Visum 45 Tage und mit E-Visum bis zu 90 Tage. Eine Verlängerung gibt es laut Auswärtigem Amt nur über ein Folgevisum mit Sponsor."}},{"@type":"Question","name":"Auswandern: Philippinen oder Thailand?","acceptedAnswer":{"@type":"Answer","text":"Auf den Philippinen ist für Touristen der längste Aufenthalt möglich: Die Einwanderungsbehörde nennt für visumfreie Länder wie Deutschland insgesamt höchstens 36 Monate ab der letzten Einreise. Über jede Verlängerung entscheidet sie neu. Ein Nomaden-Visum stand am 26.11.2026 nicht im amtlichen E-Visa-Portal. Thailand hat mit dem DTV einen Weg, der Remote-Arbeit ausdrücklich einschließt."}},{"@type":"Question","name":"Wie lange kann ich ohne Visum in Asien bleiben?","acceptedAnswer":{"@type":"Answer","text":"Als Deutscher in Thailand höchstens 30 Tage je Einreise, einmal um bis zu 30 Tage verlängerbar. In Vietnam sind es 45 Tage, auf den Philippinen 30 Tage, in Malaysia bis zu 3 Monate ohne Berufstätigkeit. Auf Bali brauchst du ein Visum bei Ankunft für 30 Tage, das sich einmal um 30 Tage verlängern lässt. Stand 26.11.2026, Quelle: Auswärtiges Amt."}}]}]}</script>
-<script src="../assets/wfp.1742c3c92b.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://workfromparadise.de/#organisation","name":"Work From Paradise","url":"https://workfromparadise.de/","alternateName":["WorkFromParadise","Work from Paradise","workfromparadise.de"],"email":"info@workfromparadise.de","parentOrganization":{"@type":"Organization","name":"MTG LLC","address":{"@type":"PostalAddress","addressRegion":"New Mexico","addressCountry":"US"}},"areaServed":[{"@type":"Country","name":"Thailand"},{"@type":"Country","name":"Vietnam"},{"@type":"Country","name":"Indonesien"},{"@type":"Country","name":"Malaysia"},{"@type":"Country","name":"Philippinen"},{"@type":"Country","name":"Singapur"},{"@type":"Country","name":"Australien"}],"knowsLanguage":["de","en"],"founder":{"@type":"Person","name":"Mattia de Prato"},"logo":{"@type":"ImageObject","url":"https://workfromparadise.de/bilder/marke-interim-176.webp","width":176,"height":176},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"info@workfromparadise.de","availableLanguage":["de","en"]},"knowsAbout":["Auswandern nach Thailand","Auswandern nach Bali","Auswandern auf die Philippinen","Auswandern nach Malaysia","Auswandern nach Vietnam","Work and Travel Australien","DTV-Visum","Rentnervisum","Remote-Arbeit","Digitale Nomaden"],"sameAs":["https://www.youtube.com/@workfromparadise_de","https://www.instagram.com/workfromparadise.de/","https://www.facebook.com/profile.php?id=61597472423833","https://www.trustpilot.com/review/workfromparadise.de"]},{"@type":"WebSite","@id":"https://workfromparadise.de/#website","url":"https://workfromparadise.de/","name":"Work From Paradise","inLanguage":"de-DE","alternateName":["WorkFromParadise","Work from Paradise","workfromparadise.de"],"publisher":{"@id":"https://workfromparadise.de/#organisation"}},{"@type":"WebPage","@id":"https://workfromparadise.de/laender/#webseite","url":"https://workfromparadise.de/laender/","name":"Auswandern wohin? Sechs Länder für Deutsche im Vergleich","description":"Auswandern, aber wohin? Thailand, Malaysia, Bali, Vietnam, Philippinen, Australien: je Land der Weg für länger, mit Dauer und amtlicher Quelle.","inLanguage":"de-DE","isPartOf":{"@id":"https://workfromparadise.de/#website"},"about":{"@id":"https://workfromparadise.de/#organisation"},"dateModified":"2026-12-19","breadcrumb":{"@id":"https://workfromparadise.de/laender/#brotkrumen"}},{"@type":"BreadcrumbList","@id":"https://workfromparadise.de/laender/#brotkrumen","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://workfromparadise.de/"},{"@type":"ListItem","position":2,"name":"Länder","item":"https://workfromparadise.de/laender/"}]},{"@type":"FAQPage","@id":"https://workfromparadise.de/laender/#fragen","url":"https://workfromparadise.de/laender/","inLanguage":"de-DE","isPartOf":{"@id":"https://workfromparadise.de/#website"},"mainEntity":[{"@type":"Question","name":"Auswandern nach Asien: wohin?","acceptedAnswer":{"@type":"Answer","text":"Das hängt davon ab, womit du Geld verdienst und wie lange du bleiben willst. Malaysia, Thailand und Bali haben eigene Wege für Remote-Arbeit. Auf den Philippinen kannst du als Tourist verlängern, laut Einwanderungsbehörde insgesamt höchstens 36 Monate. Welches Land zu dir passt, klären wir im Gespräch."}},{"@type":"Question","name":"Auswandern nach Asien: Was muss ich vorher klären?","acceptedAnswer":{"@type":"Answer","text":"Zuerst dein Aufenthaltsrecht: Die Zeit ohne Visum reicht je nach Land von 30 Tagen bis 3 Monate und ist für Urlaub gedacht. Dann Einkommen, Krankenversicherung und die Frage, ob du dich in Deutschland abmeldest. Über jedes Visum entscheidet die Behörde des Landes, nicht wir."}},{"@type":"Question","name":"Auswandern: Bali oder Thailand?","acceptedAnswer":{"@type":"Answer","text":"Thailand fragt nach Guthaben, Bali nach Einkommen. Für Thailands DTV weist du 500.000 Baht nach und bleibst bis zu 180 Tage je Einreise. Balis Remote-Visum E33G verlangt einen Arbeitsvertrag mit einer Firma im Ausland und mindestens 60.000 US-Dollar im Jahr. Als Tourist bleibst du auf Bali mit dem Visum C1 zuerst 60 Tage. Mit Verlängerungen sind höchstens 180 möglich, sicher sind sie nicht."}},{"@type":"Question","name":"Auswandern: Vietnam oder Thailand?","acceptedAnswer":{"@type":"Answer","text":"Das hängt an deinem Plan: Das DTV gilt fünf Jahre und ist ausdrücklich auch für Remote-Arbeitende gedacht. In Vietnam bleibst du ohne Visum 45 Tage und mit E-Visum bis zu 90 Tage. Eine Verlängerung gibt es laut Auswärtigem Amt nur über ein Folgevisum mit Sponsor."}},{"@type":"Question","name":"Auswandern: Philippinen oder Thailand?","acceptedAnswer":{"@type":"Answer","text":"Auf den Philippinen ist für Touristen der längste Aufenthalt möglich: Die Einwanderungsbehörde nennt für visumfreie Länder wie Deutschland insgesamt höchstens 36 Monate ab der letzten Einreise. Über jede Verlängerung entscheidet sie neu. Ein Nomaden-Visum stand am 26.11.2026 nicht im amtlichen E-Visa-Portal. Thailand hat mit dem DTV einen Weg, der Remote-Arbeit ausdrücklich einschließt."}},{"@type":"Question","name":"Wie lange kann ich ohne Visum in Asien bleiben?","acceptedAnswer":{"@type":"Answer","text":"Als Deutscher in Thailand höchstens 30 Tage je Einreise, einmal um bis zu 30 Tage verlängerbar. In Vietnam sind es 45 Tage, auf den Philippinen 30 Tage, in Malaysia bis zu 3 Monate ohne Berufstätigkeit. Auf Bali brauchst du ein Visum bei Ankunft für 30 Tage, das sich einmal um 30 Tage verlängern lässt. Stand 26.11.2026, Quelle: Auswärtiges Amt."}}]}]}</script>
+<script src="../assets/wfp.1ad12756bd.js" defer></script>
 </head>
 <body>
 <a class="weiter" href="#inhalt">Zum Inhalt springen</a>
@@ -1708,11 +1806,7 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
         <ul class="haarlinien"><li><b>Womit verdienst du dein Geld?</b> Remote angestellt, selbstständig mit Kunden im Ausland, Job vor Ort oder Erspartes: Jeder Fall führt zu einem anderen Aufenthaltsweg.</li><li><b>Wie lange willst du bleiben?</b> Für einen Winter brauchst du andere Papiere als für mehrere Jahre.</li><li><b>Was kannst du nachweisen?</b> Arbeitsvertrag, Kontoauszüge, Guthaben: Die Behörde entscheidet nach Unterlagen, nicht nach Plänen.</li></ul>
       </details>
     </section>
-    <section class="aus-scheibe blatt-glas glas-still scheibe" aria-labelledby="laender-b3">
-      <h2 id="laender-b3">Zum Beispiel: welcher Fall, welche Länder</h2>
-      <p>Ein paar Beispiele zur Orientierung, keine vollständige Liste. Welches Land und welcher Weg zu dir passen, schauen wir uns im Gespräch gemeinsam an.</p>
-      <div class="zwei-spalten"><div><h3>Mit Remote-Job oder eigenen Kunden</h3><ul class="haarlinien"><li>Malaysia, wenn dein Einkommen die Grenze des Nomaden-Passes erreicht</li><li>Thailand, wenn du 500.000 Baht Guthaben nachweisen kannst und für Auftraggeber außerhalb Thailands arbeitest</li><li>Bali, wenn du angestellt bist und mindestens 60.000 US-Dollar im Jahr verdienst</li></ul></div><div><h3>Ohne Remote-Einkommen</h3><ul class="haarlinien"><li>Philippinen, wenn du von Erspartem lebst und regelmäßig verlängerst</li><li>Vietnam, wenn es um bis zu 90&nbsp;Tage geht</li><li>Australien, wenn du 18 bis 35 bist und vor Ort arbeiten willst</li><li>Südostasien mit Job vor Ort, wenn vor dem Start alle nötigen Genehmigungen vorliegen</li></ul></div></div>
-    </section>
+    <p class="gesperrt-zeile"><a href="#erstgespraech" data-fenster="f-erstgespraech" data-daumen-aus><b>Welches Land zu deinem Fall passt: remote angestellt, selbstständig, von Erspartem oder mit Job vor Ort</b><span>im Gespräch</span></a></p>
     <section class="aus-scheibe blatt-glas glas-still scheibe" aria-labelledby="laender-b4">
       <h2 id="laender-b4">Wo wir selbst sind</h2>
       <p>Wir leben selbst als digitale Nomaden in Südostasien, dort, wo es uns am besten gefällt. Lars arbeitet seit März 2026 in einer Mine in Westaustralien.</p>
@@ -1725,7 +1819,7 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
       <h2 id="laender-beratung">Was du erst im Gespräch erfährst</h2>
       <figure class="plan-bild"><img src="../bilder/plan-muster-th-360.webp" srcset="../bilder/plan-muster-th-360.webp 360w, ../bilder/plan-muster-th-620.webp 620w" sizes="(max-width:899px) 70vw, 300px" width="620" height="606" loading="lazy" decoding="async" alt="Zwei Seiten aus dem Muster von „Dein Plan“: Deckblatt und die Seite mit den Kosten"><figcaption><b>Ein Plan, den du deiner Mutter zeigen kannst.</b> So sieht er aus (Muster).</figcaption></figure>
       <p>Regeln findest du überall, auch bei ChatGPT. Tipps für Wohnung und Alltag vor Ort kennt nur, wer es selbst gemacht hat.</p>
-      <ul class="haarlinien schloss"><li>welches Land zu deinem Beruf, deinem Einkommen und deinem Zeitplan passt</li><li>welcher Weg für länger bei dir in Frage kommt und welche Nachweise die Behörde dafür sehen will</li><li>in welcher Reihenfolge du Visum, Abmeldung in Deutschland und Umzug angehst</li><li>was du vorher mit Arbeitgeber oder Kunden klären musst</li></ul>
+      <ul class="haarlinien schloss"><li>welches Land zu deinem Beruf, deinem Einkommen und deinem Zeitplan passt</li><li>welcher Weg für länger bei dir in Frage kommt und welche Nachweise die Behörde dafür sehen will</li><li>in welcher Reihenfolge du Visum, Abmeldung in Deutschland und Umzug angehst</li><li>was du vorher mit Arbeitgeber oder Kunden klären musst</li><li>welches Land zu deinem Fall passt: remote angestellt, selbstständig, von Erspartem oder mit Job vor Ort</li></ul>
       <h3 class="hunger-weg">So startest du</h3>
       <ol class="schritte drei"><li><b>Erstgespräch</b><span>15 Minuten, kostenlos. Wir sagen dir ehrlich, ob es passt.</span></li><li><b>Dein Plan <small class="preis-klein">199 €</small></b><span>Welches Land und welcher Weg zu dir passen, als PDF. Dazu ein Live-Rundgang mit uns durch alles, was im Fahrplan steckt.</span></li><li><b>Dein Fahrplan nach Maß</b><span>Jeder Schritt bis zum Abflug, fertige Unterlagen, Zugang zu Stellenpool und Club, Kontakte für Wohnung und Alltag.</span></li></ol>
       <p class="anrechnung">Dein Plan wird voll angerechnet, wenn du weitermachst. Buchst du innerhalb von 14 Tagen nach dem Plan-Gespräch, gibt es 10 % Rabatt dazu.</p>
@@ -1734,10 +1828,10 @@ html[data-seite="nicht-gefunden"]:not(.js) #nicht-gefunden{display:block}
     </section>
     <div class="aus-fragen fragen-gruppe blatt-glas glas-still scheibe">
       <h2 class="thema">Häufige Fragen</h2>
-      <details class="frage"><summary>Auswandern nach Asien: wohin?</summary><div class="antwort"><p>Das hängt davon ab, womit du Geld verdienst und wie lange du bleiben willst. Mit Remote-Einkommen haben Malaysia, Thailand und Bali eigene Aufenthaltswege. Wer von Erspartem lebt, kann auf den Philippinen als Tourist Verlängerungen beantragen. Die Einwanderungsbehörde nennt insgesamt höchstens 36&nbsp;Monate und entscheidet jedes Mal neu. Vietnam eignet sich für bis zu 90&nbsp;Tage.</p></div></details>
+      <details class="frage"><summary>Auswandern nach Asien: wohin?</summary><div class="antwort"><p>Das hängt davon ab, womit du Geld verdienst und wie lange du bleiben willst. Malaysia, Thailand und Bali haben eigene Wege für Remote-Arbeit. Auf den Philippinen kannst du als Tourist verlängern, laut Einwanderungsbehörde insgesamt höchstens 36&nbsp;Monate. Welches Land zu dir passt, klären wir im Gespräch.</p></div></details>
       <details class="frage"><summary>Auswandern nach Asien: Was muss ich vorher klären?</summary><div class="antwort"><p>Zuerst dein Aufenthaltsrecht: Die Zeit ohne Visum reicht je nach Land von 30 Tagen bis 3&nbsp;Monate und ist für Urlaub gedacht. Dann Einkommen, Krankenversicherung und die Frage, ob du dich in Deutschland abmeldest. Über jedes Visum entscheidet die Behörde des Landes, nicht wir.</p></div></details>
       <details class="frage"><summary>Auswandern: Bali oder Thailand?</summary><div class="antwort"><p>Thailand fragt nach Guthaben, Bali nach Einkommen. Für Thailands DTV weist du 500.000 Baht nach und bleibst bis zu 180&nbsp;Tage je Einreise. Balis Remote-Visum E33G verlangt einen Arbeitsvertrag mit einer Firma im Ausland und mindestens 60.000 US-Dollar im Jahr. Als Tourist bleibst du auf Bali mit dem Visum C1 zuerst 60&nbsp;Tage. Mit Verlängerungen sind höchstens 180 möglich, sicher sind sie nicht.</p></div></details>
-      <details class="frage"><summary>Auswandern: Vietnam oder Thailand?</summary><div class="antwort"><p>Für länger eher Thailand: Das DTV gilt fünf Jahre und ist ausdrücklich auch für Remote-Arbeitende gedacht. In Vietnam bleibst du ohne Visum 45&nbsp;Tage und mit E-Visum bis zu 90&nbsp;Tage. Eine Verlängerung gibt es laut Auswärtigem Amt nur über ein Folgevisum mit Sponsor.</p></div></details>
+      <details class="frage"><summary>Auswandern: Vietnam oder Thailand?</summary><div class="antwort"><p>Das hängt an deinem Plan: Das DTV gilt fünf Jahre und ist ausdrücklich auch für Remote-Arbeitende gedacht. In Vietnam bleibst du ohne Visum 45&nbsp;Tage und mit E-Visum bis zu 90&nbsp;Tage. Eine Verlängerung gibt es laut Auswärtigem Amt nur über ein Folgevisum mit Sponsor.</p></div></details>
       <details class="frage"><summary>Auswandern: Philippinen oder Thailand?</summary><div class="antwort"><p>Auf den Philippinen ist für Touristen der längste Aufenthalt möglich: Die Einwanderungsbehörde nennt für visumfreie Länder wie Deutschland insgesamt höchstens 36&nbsp;Monate ab der letzten Einreise. Über jede Verlängerung entscheidet sie neu. Ein Nomaden-Visum stand am 26.11.2026 nicht im amtlichen E-Visa-Portal. Thailand hat mit dem DTV einen Weg, der Remote-Arbeit ausdrücklich einschließt.</p></div></details>
       <details class="frage"><summary>Wie lange kann ich ohne Visum in Asien bleiben?</summary><div class="antwort"><p>Als Deutscher in Thailand höchstens 30&nbsp;Tage je Einreise, einmal um bis zu 30&nbsp;Tage verlängerbar. In Vietnam sind es 45&nbsp;Tage, auf den Philippinen 30&nbsp;Tage, in Malaysia bis zu 3&nbsp;Monate ohne Berufstätigkeit. Auf Bali brauchst du ein Visum bei Ankunft für 30&nbsp;Tage, das sich einmal um 30&nbsp;Tage verlängern lässt. Stand 26.11.2026, Quelle: Auswärtiges Amt.</p></div></details>
     </div>
