@@ -1217,16 +1217,16 @@ html.js .aufklapper-knopf[aria-expanded="false"] + .aufklapper-bereich .aufklapp
 .vers-los small{color:var(--leise);font-size:.875rem}
 .vers-netz-titel{margin:30px 0 12px;font-size:1.0625rem}
 .vers-netz{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.vers-netz li{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--linie)}
-.vers-netz .partner-logo{--h:24px;margin-bottom:8px;align-self:flex-start}
+.vers-netz li{display:grid;grid-template-rows:42px;align-content:start;gap:4px;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--linie)}
+.vers-netz .partner-logo{--h:24px;margin-bottom:8px;place-self:center}
 .vers-partner > .klein{margin-top:18px}
 .vers-netz .pl-hansemerkur{--h:34px}
 .vers-netz .pl-genki{--h:28px}
 .vers-netz b{font-size:.9375rem}
 .vers-netz span:not(.partner-logo){font-size:.875rem;line-height:1.4;color:var(--leise)}
 .vers-netz b,.vers-netz span{hyphens:auto;overflow-wrap:break-word}
-.vers-netz .vers-zu{position:relative;padding-left:22px;font-weight:600;color:var(--tinte)}
-.vers-netz .vers-zu::before{content:"";position:absolute;left:0;top:.2em;width:14px;height:14px;background:var(--koralle);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.vers-netz .vers-zu{text-align:center;text-wrap:balance;font-weight:600;color:var(--tinte)}
+.vers-netz .vers-zu::before{content:"";display:inline-block;vertical-align:-.12em;margin-right:8px;width:14px;height:14px;background:var(--koralle);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:699px){.vers-netz{grid-template-columns:1fr}}
 @media (max-width:899px){.vers-zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}.vers-haken{grid-template-columns:1fr}.vers-kopf{padding-right:0;padding-top:8px}}
 .gesperrt-zeile{margin:clamp(24px,3vw,40px) 0 0}
